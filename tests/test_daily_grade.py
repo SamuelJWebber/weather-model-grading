@@ -84,3 +84,20 @@ def test_http_429_stops_the_run_and_exits_1(tmp_path, monkeypatch):
     assert all(not p["ok"] for p in run["pairs"].values())
     assert subject.read_text().strip().endswith("(0 of 10 ok)")
     assert (out / "LATEST.md").is_file()
+
+
+def test_regrading_the_same_day_replaces_summaries_and_never_double_counts(tmp_path, monkeypatch):
+    monkeypatch.setattr(grading, "fetch_json", mock_provider)
+    out = tmp_path / "daily"
+    assert daily.main(["--output-dir", str(out)]) == 0
+    first = sorted(p.name for p in out.glob("grading_*.json"))
+    receipts = sorted(p.name for p in (out / "raw" / "daily-inputs").glob("*.json.gz"))
+    assert daily.main(["--output-dir", str(out)]) == 0
+    assert sorted(p.name for p in out.glob("grading_*.json")) == first
+    assert len(first) == 10
+    # identical inputs hash to the same receipt, so nothing is duplicated
+    assert sorted(p.name for p in (out / "raw" / "daily-inputs").glob("*.json.gz")) == receipts
+    # runs.jsonl is a log (one line per run); LATEST.md has one table per pair, not two
+    assert len((out / "runs.jsonl").read_text().splitlines()) == 2
+    latest = (out / "LATEST.md").read_text()
+    assert latest.count("## New York City: temperature_2m") == 1
