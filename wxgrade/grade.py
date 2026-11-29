@@ -6,7 +6,9 @@ Data sources (both free, no key, CC BY 4.0 data from Open-Meteo):
 - Archive API: daily actuals (ERA5/best_match analysis; recent days may use
   short-range forecast fill - see README caveat).
 
-Network access is MANUAL ONLY via the CLI; tests run offline on fixtures.
+Network access is by hand via the CLI, with one exception: the daily Open-Meteo run
+(scripts/daily_grade.py on GitHub Actions). NRCS, IEM and Single Runs stay manual.
+Tests run offline on fixtures.
 """
 
 from __future__ import annotations
@@ -221,7 +223,11 @@ def run_live(lat: float, lon: float, past_days: int, output_dir: Path | str,
              daily_var: str = "temperature_2m_max",
              timezone: str = "America/New_York", label: str = "",
              now: datetime | None = None) -> list[dict[str, Any]]:
-    """MANUAL ONLY: pull forecasts + actuals and grade all model/lead pairs."""
+    """Pull forecasts + actuals and grade all model/lead pairs.
+
+    Run by hand, or by the daily Open-Meteo workflow (the one scheduled exception).
+    `now` is for tests; 'yesterday' is taken in `timezone`, not the machine clock.
+    """
     records = []
     def capture(url):
         response = fetch_json(url)

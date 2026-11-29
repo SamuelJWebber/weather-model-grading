@@ -420,7 +420,12 @@ mountain snow stake either.
     PYTHONPATH=. python -m wxgrade.grade --live --lat 40.71 --lon -74.01 --past-days 30
     PYTHONPATH=. python -m pytest tests/   # offline
 
-Live pulls are manual only; tests never touch the network.
+- The daily Open-Meteo run is the one scheduled exception: `scripts/daily_grade.py`, run by
+  `.github/workflows/daily-grade.yml` (13:23 UTC, retry 19:23) for NYC, Vail, Zermatt, Andermatt
+  and St. Anton, daily high and snowfall, 7-day windows. Results go to `results/daily/`
+  (`LATEST.md`, `runs.jsonl`, input receipts).
+- The NRCS (SNOTEL), IEM and Single Runs routes stay manual.
+- Tests never touch the network.
 
 ## Audit-repaired retrospective decomposition (2026-11-26)
 
