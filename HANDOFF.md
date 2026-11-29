@@ -3,17 +3,25 @@
 Merged to main on 2026-11-29 with Sam's yes (fast-forward, 5723711). Owner: Instinct.
 Rules: CLAUDE.md (mirrored in AGENTS.md).
 
-## First run FAILED (read first)
+## First two runs (read first)
 
-Manual run 46320194957 (2026-11-29 22:52 to 23:04 UTC) scored 0 of 10: every pair died with
-`URLError: _ssl.c:994: The handshake operation timed out` reaching Open-Meteo from the
-Actions runner (basis: results/daily/runs.jsonl, commit ffeac21 "grade: 2026-11-29 (0 of 10 ok)").
-Not a 403 or 429, so the script's stop rule did not fire; each pair waited out its 60 s timeouts.
-Tests passed on the runner. Cause unknown: possibly Open-Meteo throttling shared Actions IPs
-(it also answered my cloud session with "Daily API request limit exceeded"). Not retried.
-Next: see whether the 13:23 UTC slot on 2026-11-30 does better. If it keeps failing, options are
-a longer timeout, or running from another host. Do not hammer it. The job-status row will show red
-until a good run lands.
+- Run 1 (46320194957, 22:52-23:04 UTC): 0 of 10. Every pair failed on its FIRST call, to
+  previous-runs-api.open-meteo.com, with `URLError: _ssl.c:994: The handshake operation timed out`
+  (TCP connected, TLS got no reply; the script then used a 60 s timeout). archive-api was never reached.
+- Run 2 (hand-started once, 23:35-23:40 UTC, 31 min later): 5 of 10 (commit 159f21a). Every
+  temperature pair passed; every snowfall pair lost its first request to the same timeout. The
+  pattern (a stall right after a burst of 13 requests) points at throttling of shared runner IPs, not
+  at an outage. Open-Meteo's terms allow the free API under 10,000 calls a day, 5,000 an hour and 600
+  a minute (https://open-meteo.com/en/terms); a run is about 130 calls, so we are well inside them.
+  Nothing in the terms mentions cloud or CI traffic; ask info@open-meteo.com if it persists.
+- Fix on main: 30 s timeout, a 1 s pause between calls, and ONE retry after 20 s for a handshake
+  timeout only. A 403 or 429 is never retried and still stops the run. Fewer than 10 ok still means
+  exit 1 and a red row. `runs.jsonl` now records `timeout_retries`. Not yet proven on a runner: the
+  next scheduled run is 2026-11-30 13:23 UTC. Do not dispatch more; no one loops or changes IPs.
+- Re-grading the same day replaces the summaries (same file name) and never double counts; each pull
+  keeps its own receipt (tested).
+- St. Anton coordinates (47.13, 10.27) match Wikipedia (47.117, 10.267) and two coordinate sites
+  (47.1296, 10.2682). Treat them as verified to about 1.5 km.
 
 ## Waiting on Sam (first)
 
@@ -31,9 +39,7 @@ until a good run lands.
 - The audit has been "queued" since 11-25 (docs/audit-2026-11-25.md:7-8); do it after visibility.
 - The SNOTEL hourly offset is provisional (docs/tz-dependency-trace.md).
 - ECMWF snow_depth is suspect at Copper and Stowe; storm samples are too small.
-- **St. Anton am Arlberg coordinates (47.13, 10.27) are unverified.** The Open-Meteo geocoder has
-  no entry for it. Andermatt matched (geocoder 46.636, 8.594). The elevation API then answered
-  "Daily API request limit exceeded", so I made no further request (no retry).
+- St. Anton's coordinates are checked against public sources (see above); the Open-Meteo geocoder has no entry for it.
 - The cloud sandbox has not made a live grading pull. The first real run is untested end to end:
   tests use a mock provider.
 - Unverified: Open-Meteo free-tier limits for Actions IPs (about 130 requests per run).
@@ -68,8 +74,8 @@ Branch `codex/paired-weather-persistence` (b7dba09): merged as PR #1, kept. Leav
 
 ## Verified 2026-11-29 (Linux cloud, Python 3.12)
 
-- `PYTHONPATH=. python -m pytest tests/ -q` -> `42 passed` (38 original, 1 for
-  `local_yesterday`, 3 for the daily script). Mock provider only; no live pull.
+- `PYTHONPATH=. python -m pytest tests/ -q` -> `45 passed` (38 original, 1 for
+  `local_yesterday`, 6 for the daily script). Mock provider only.
 - `--replay` of the 2026-11-28 NYC receipt: 12 rows, exit 0.
 - The personal-data grep is clean.
 
