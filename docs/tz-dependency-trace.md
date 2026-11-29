@@ -54,6 +54,10 @@ File is the Citi Bike study (unrelated). Weather results live only in
 the unpublished local repo; README and artifacts now carry the caveat at
 the points listed above.
 
+Note 2026-11-29: this repository has been public on GitHub since 2026-11-26,
+so README.md is a published deliverable; its SNOTEL hourly-timing statements
+carry the provisional caveat at the points listed above.
+
 ## Resolution path (unchanged, deferred)
 
 AWDB StationMetaData.stationDataTimeZone per station triplet (field
