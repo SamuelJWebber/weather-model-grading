@@ -95,8 +95,13 @@ def test_regrading_the_same_day_replaces_summaries_and_never_double_counts(tmp_p
     assert daily.main(["--output-dir", str(out)]) == 0
     assert sorted(p.name for p in out.glob("grading_*.json")) == first
     assert len(first) == 10
-    # identical inputs hash to the same receipt, so nothing is duplicated
-    assert sorted(p.name for p in (out / "raw" / "daily-inputs").glob("*.json.gz")) == receipts
+    # each pull keeps its own receipt (they embed received_utc); the summary, which is
+    # what LATEST.md reports, is replaced and points at an existing receipt
+    after = sorted(p.name for p in (out / "raw" / "daily-inputs").glob("*.json.gz"))
+    assert set(receipts) <= set(after)
+    for summary_file in out.glob("grading_*.json"):
+        ref = json.loads(summary_file.read_text())["input_receipt"]["path"]
+        assert (out / ref).is_file()
     # runs.jsonl is a log (one line per run); LATEST.md has one table per pair, not two
     assert len((out / "runs.jsonl").read_text().splitlines()) == 2
     latest = (out / "LATEST.md").read_text()
