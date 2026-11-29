@@ -11,8 +11,9 @@ against actuals. Read README.md ("Method", "Save and replay a daily grading run"
    phone-agent-playbooks. End with a done file marked "for: instinct".
 2. **Tests:** `PYTHONPATH=. python -m pytest tests/ -q`. Only stdlib and pytest.
    `unittest discover` finds 0 tests (pytest style). Tests never touch the network.
-3. **Live pulls are run by hand.** Every live-pull function says MANUAL ONLY. A
-   cadence is a separate decision (scripts/observe_now.py:14).
+3. **Live pulls are run by hand,** except the daily Open-Meteo run
+   (scripts/daily_grade.py, GitHub Actions). NRCS, IEM and Single Runs stay manual.
+   A new cadence is a separate decision (scripts/observe_now.py:14).
 4. **Sources.**
    - Open-Meteo: CC BY 4.0 (credit it); free for non-commercial use.
    - NRCS SNOTEL is a government source. Send a project User-Agent only, never a
