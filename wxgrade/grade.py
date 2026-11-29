@@ -43,6 +43,8 @@ LOCATIONS = {
     "stowe": {"tz": "America/New_York", "lat": 44.47, "lon": -72.69, "label": "Stowe, VT (Epic)"},
     "palisades": {"tz": "America/Los_Angeles", "lat": 39.20, "lon": -120.24, "label": "Palisades Tahoe, CA (Ikon)"},
     "zermatt": {"tz": "Europe/Zurich", "lat": 46.02, "lon": 7.75, "label": "Zermatt, CH"},
+    "andermatt": {"tz": "Europe/Zurich", "lat": 46.63, "lon": 8.59, "label": "Andermatt, CH"},
+    "st_anton": {"tz": "Europe/Vienna", "lat": 47.13, "lon": 10.27, "label": "St. Anton am Arlberg, AT"},
 }
 
 
