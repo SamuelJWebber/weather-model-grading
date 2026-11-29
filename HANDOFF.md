@@ -1,19 +1,28 @@
 # HANDOFF: weather-model-grading (2026-11-29, after WO-1 and WO-2)
 
-Branch `claude/work-orders-2026-11-29` (NOT merged; main is 4630aa7). Owner: Instinct.
-Rules: CLAUDE.md (mirrored in AGENTS.md). The schedule runs only from main, so nothing
-below is live until Sam says yes to the merge.
+Merged to main on 2026-11-29 with Sam's yes (fast-forward, 5723711). Owner: Instinct.
+Rules: CLAUDE.md (mirrored in AGENTS.md).
+
+## First run FAILED (read first)
+
+Manual run 46320194957 (2026-11-29 22:52 to 23:04 UTC) scored 0 of 10: every pair died with
+`URLError: _ssl.c:994: The handshake operation timed out` reaching Open-Meteo from the
+Actions runner (basis: results/daily/runs.jsonl, commit ffeac21 "grade: 2026-11-29 (0 of 10 ok)").
+Not a 403 or 429, so the script's stop rule did not fire; each pair waited out its 60 s timeouts.
+Tests passed on the runner. Cause unknown: possibly Open-Meteo throttling shared Actions IPs
+(it also answered my cloud session with "Daily API request limit exceeded"). Not retried.
+Next: see whether the 13:23 UTC slot on 2026-11-30 does better. If it keeps failing, options are
+a longer timeout, or running from another host. Do not hammer it. The job-status row will show red
+until a good run lands.
 
 ## Waiting on Sam (first)
 
-1. **Merge this branch to main?** One yes covers the handoff files, the privacy edit and the
-   daily run. Merging switches on a daily Open-Meteo run and ends "manual only" for that route.
-2. **Job-status row** (`gh-weather-grade`): to be added to SamuelJWebber/job-status only after
-   the merge yes. Not done: that repo was not attached in this session.
-3. **Visibility.** Public since 2026-11-26 (about 15:53 ET). His 11-28 yes was for private
+1. Done with Sam's yes: the merge, and the job-status row `gh-weather-grade` (job-status 11e4023;
+   its 36 tests pass; the row is red until a run reads "N of N ok").
+2. **Visibility.** Public since 2026-11-26 (about 15:53 ET). His 11-28 yes was for private
    backups. If it stays public, the run costs no Actions minutes and the status row needs no key.
    If it goes private: about 60 private minutes a month, and the status row needs a deploy key from Sam.
-4. **Observation-log pilot** never started (last row results/raw/obslog/index.jsonl is
+3. **Observation-log pilot** never started (last row results/raw/obslog/index.jsonl is
    2026-11-26 20:06 UTC). Both blockers stand: no NRCS request-rate guidance after the 403
    burst, and no station timezone metadata. Leave it shelved unless Sam wants to ask NRCS.
 
@@ -64,7 +73,7 @@ Branch `codex/paired-weather-persistence` (b7dba09): merged as PR #1, kept. Leav
 - `--replay` of the 2026-11-28 NYC receipt: 12 rows, exit 0.
 - The personal-data grep is clean.
 
-## After the merge yes
+## Done after the merge yes (kept for reference)
 
 1. `gh workflow run daily-grade.yml -R SamuelJWebber/weather-model-grading`, or wait for the next
    13:23 UTC slot (GitHub may start it hours late). Expect "grade: <date> (10 of 10 ok)".
