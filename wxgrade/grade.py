@@ -31,9 +31,8 @@ USER_AGENT = "weather-model-grading/0.1.0 (personal research)"
 MODELS = ("gfs_seamless", "ecmwf_ifs025", "icon_seamless", "ukmo_seamless")
 LEADS = (1, 3, 5)
 
-# Named scoring locations. Mountains are configurable defaults for the
-# ski-trip use case (Epic/Ikon destination resorts plus Zermatt, which Sam is
-# actively evaluating); swap or extend freely.
+# Named scoring locations: NYC, US destination resorts and an Alps example;
+# swap or extend freely.
 LOCATIONS = {
     "nyc": {"tz": "America/New_York", "lat": 40.71, "lon": -74.01, "label": "New York City"},
     "vail": {"tz": "America/Denver", "lat": 39.64, "lon": -106.37, "label": "Vail, CO (Epic)"},
@@ -42,7 +41,7 @@ LOCATIONS = {
     "whistler": {"tz": "America/Los_Angeles", "lat": 50.12, "lon": -122.95, "label": "Whistler, BC (Epic)"},
     "stowe": {"tz": "America/New_York", "lat": 44.47, "lon": -72.69, "label": "Stowe, VT (Epic)"},
     "palisades": {"tz": "America/Los_Angeles", "lat": 39.20, "lon": -120.24, "label": "Palisades Tahoe, CA (Ikon)"},
-    "zermatt": {"tz": "Europe/Zurich", "lat": 46.02, "lon": 7.75, "label": "Zermatt, CH (active search)"},
+    "zermatt": {"tz": "Europe/Zurich", "lat": 46.02, "lon": 7.75, "label": "Zermatt, CH"},
 }
 
 
