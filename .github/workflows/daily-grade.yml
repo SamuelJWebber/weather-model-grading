@@ -1,0 +1,53 @@
+name: daily-grade
+
+on:
+  schedule:
+    - cron: "23 13 * * *"
+    - cron: "23 19 * * *"   # retry slot; skipped if the 13:23 run already committed
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-grade
+  cancel-in-progress: false
+
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Tests (offline)
+        run: PYTHONPATH=. python -m pytest tests/ -q
+      - name: Already graded today?
+        id: done
+        run: |
+          today=$(date -u +%F)
+          if git log --since="${today}T00:00:00Z" --author="weather-grade-bot" --format=%s \
+              | grep -E "^grade: ${today} \(([0-9]+) of \1 ok\)$"; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Grade
+        if: steps.done.outputs.skip != 'true'
+        run: |
+          set +e
+          PYTHONPATH=. python scripts/daily_grade.py --subject-file "$RUNNER_TEMP/subject.txt"
+          code=$?
+          git add results/daily
+          if ! git diff --cached --quiet; then
+            git config user.name weather-grade-bot
+            git config user.email weather-grade-bot@users.noreply.github.com
+            git commit -F "$RUNNER_TEMP/subject.txt"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+          exit $code
