@@ -1,0 +1,86 @@
+import gzip
+import importlib.util
+import json
+from pathlib import Path
+from urllib.error import HTTPError
+from urllib.parse import parse_qs, urlsplit
+
+import pytest
+
+from wxgrade import grade as grading
+
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "daily_grade.py"
+spec = importlib.util.spec_from_file_location("daily_grade", SCRIPT)
+daily = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(daily)
+
+DAYS = [f"2026-11-{d:02d}" for d in range(10, 22)]
+
+
+def mock_provider(url):
+    params = parse_qs(urlsplit(url).query)
+    if "daily" in params:
+        var = params["daily"][0]
+        values = [0.0 if var == "snowfall_sum" else 40.0 + i for i in range(len(DAYS))]
+        return {"daily": {"time": DAYS, var: values}}
+    var = params["hourly"][0]
+    times, values = [], []
+    for i, day in enumerate(DAYS):
+        for hour in range(24):
+            times.append(f"{day}T{hour:02d}:00")
+            values.append(0.0 if var.startswith("snowfall") else 41.0 + i)
+    return {"hourly": {"time": times, var: values}}
+
+
+def test_ok_run_writes_receipts_log_latest_and_subject(tmp_path, monkeypatch):
+    monkeypatch.setattr(grading, "fetch_json", mock_provider)
+    subject = tmp_path / "subject.txt"
+    out = tmp_path / "daily"
+    assert daily.main(["--output-dir", str(out), "--subject-file", str(subject)]) == 0
+    assert subject.read_text().startswith("grade: ")
+    assert subject.read_text().strip().endswith("(10 of 10 ok)")
+    lines = (out / "runs.jsonl").read_text().splitlines()
+    assert len(lines) == 1
+    run = json.loads(lines[0])
+    assert len(run["pairs"]) == 10 and all(p["ok"] for p in run["pairs"].values())
+    assert run["start_utc"] and run["finish_utc"]
+    latest = (out / "LATEST.md").read_text()
+    assert "Open-Meteo archive, a reanalysis" in latest
+    assert "St. Anton am Arlberg, AT: snowfall" in latest
+    assert "no snow in the window; the scores carry no information" in latest
+    assert "| model | lead | n | MAE | persistence MAE |" in latest
+
+    receipt = out / run["pairs"]["nyc:temperature_2m"]["receipt"]
+
+    def forbidden(*_):
+        raise AssertionError("offline replay attempted a network request")
+    monkeypatch.setattr(grading, "fetch_json", forbidden)
+    rows = grading.replay_receipt(receipt)
+    assert len(rows) == 12 and all(r["n"] >= 3 for r in rows)
+    assert gzip.decompress(receipt.read_bytes())
+
+
+def test_only_limits_the_pairs(tmp_path, monkeypatch):
+    monkeypatch.setattr(grading, "fetch_json", mock_provider)
+    out = tmp_path / "daily"
+    assert daily.main(["--output-dir", str(out), "--only", "nyc:temperature_2m"]) == 0
+    run = json.loads((out / "runs.jsonl").read_text())
+    assert list(run["pairs"]) == ["nyc:temperature_2m"]
+
+
+def test_http_429_stops_the_run_and_exits_1(tmp_path, monkeypatch):
+    calls = []
+
+    def limited(url):
+        calls.append(url)
+        raise HTTPError(url, 429, "Too Many Requests", {}, None)
+    monkeypatch.setattr(grading, "fetch_json", limited)
+    subject = tmp_path / "subject.txt"
+    out = tmp_path / "daily"
+    assert daily.main(["--output-dir", str(out), "--subject-file", str(subject)]) == 1
+    assert len(calls) == 1, "the run must not retry or continue after a 429"
+    run = json.loads((out / "runs.jsonl").read_text())
+    assert run["pairs"]["nyc:temperature_2m"]["error"] == "HTTP 429"
+    assert all(not p["ok"] for p in run["pairs"].values())
+    assert subject.read_text().strip().endswith("(0 of 10 ok)")
+    assert (out / "LATEST.md").is_file()
