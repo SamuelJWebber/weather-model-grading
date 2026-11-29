@@ -104,9 +104,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     if not args.live:
         parser.error("only --live is supported; tests exercise pure functions offline")
 
-    from .grade import LEADS, MODELS, fetch_model_lead_max
+    from .grade import LEADS, MODELS, fetch_model_lead_max, local_yesterday
 
-    end = date.today() - timedelta(days=1)
+    end = local_yesterday("America/New_York")
     start = end - timedelta(days=args.past_days + max(LEADS))
     station_actual, obs_per_day = fetch_station_daily_max_detailed(
         args.station, start, end)

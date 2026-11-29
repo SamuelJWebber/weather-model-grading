@@ -24,6 +24,7 @@ import re
 from typing import Any, Mapping, Sequence
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
 
 PREVIOUS_RUNS_URL = "https://previous-runs-api.open-meteo.com/v1/forecast"
 ARCHIVE_URL = "https://archive-api.open-meteo.com/v1/archive"
@@ -207,10 +208,17 @@ def replay_receipt(path):
     return rows
 
 
+def local_yesterday(timezone: str, now: datetime | None = None) -> date:
+    """Yesterday's calendar date in `timezone`, never the machine's clock."""
+    now = now or datetime.now(utc_zone.utc)
+    return now.astimezone(ZoneInfo(timezone)).date() - timedelta(days=1)
+
+
 def run_live(lat: float, lon: float, past_days: int, output_dir: Path | str,
              variable: str = "temperature_2m", reduce: str = "max",
              daily_var: str = "temperature_2m_max",
-             timezone: str = "America/New_York", label: str = "") -> list[dict[str, Any]]:
+             timezone: str = "America/New_York", label: str = "",
+             now: datetime | None = None) -> list[dict[str, Any]]:
     """MANUAL ONLY: pull forecasts + actuals and grade all model/lead pairs."""
     records = []
     def capture(url):
@@ -224,7 +232,7 @@ def run_live(lat: float, lon: float, past_days: int, output_dir: Path | str,
             forecasts[model, lead] = fetch_model_lead_daily(
                 lat, lon, model, lead, past_days, variable=variable, reduce=reduce, timezone=timezone, fetch=capture)
             records[-1].update(model=model, lead_days=lead)
-    end = date.today() - timedelta(days=1)
+    end = local_yesterday(timezone, now)
     start = end - timedelta(days=past_days + max(LEADS))
     actual = fetch_actual_daily(lat, lon, start.isoformat(), end.isoformat(),
                                 daily_var=daily_var, timezone=timezone, fetch=capture)

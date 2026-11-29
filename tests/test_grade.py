@@ -156,3 +156,15 @@ def test_normal_cli_persists_all_inputs_and_supports_offline_replay(tmp_path, mo
         out.write(b"corrupt")
     with pytest.raises(ValueError, match="SHA-256"):
         grading.replay_receipt(first)
+
+
+def test_local_yesterday_uses_the_location_clock_not_the_machine_clock():
+    from datetime import datetime, timezone
+    from wxgrade.grade import local_yesterday
+
+    def at(text):
+        return datetime.fromisoformat(text.replace("Z", "+00:00")).astimezone(timezone.utc)
+
+    assert str(local_yesterday("America/New_York", at("2026-12-02T02:00:00Z"))) == "2026-11-30"
+    assert str(local_yesterday("America/New_York", at("2026-12-02T13:00:00Z"))) == "2026-12-01"
+    assert str(local_yesterday("Europe/Zurich", at("2026-12-01T23:30:00Z"))) == "2026-12-01"
