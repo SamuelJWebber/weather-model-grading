@@ -12,9 +12,10 @@ import gzip
 import json
 import re
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from wxgrade import grade as grading  # noqa: E402
@@ -24,6 +25,36 @@ VARIABLES = ("temperature_2m", "snowfall")
 PAST_DAYS = 7
 SOURCE = ("Open-Meteo archive, a reanalysis; the newest days can be short-range "
           "forecast fill")
+# The first runs (2026-11-29) lost whole pairs to TLS handshake timeouts after a burst of
+# requests. So: a shorter timeout, a pause between requests, and ONE retry, for a
+# handshake/connect timeout only. An HTTPError (403, 429...) is never retried.
+REQUEST_TIMEOUT = 30
+PAUSE_SECONDS = 1.0
+RETRY_BACKOFF_SECONDS = 20.0
+stats = {"retries": 0}
+
+
+def is_timeout(exc: BaseException) -> bool:
+    if isinstance(exc, HTTPError):
+        return False
+    reason = getattr(exc, "reason", exc)
+    return isinstance(reason, TimeoutError) or "timed out" in str(reason)
+
+
+def resilient(fetch):
+    def wrapped(url):
+        time.sleep(PAUSE_SECONDS)
+        try:
+            return fetch(url)
+        except (URLError, TimeoutError) as exc:
+            if not is_timeout(exc):
+                raise
+            stats["retries"] += 1
+            time.sleep(RETRY_BACKOFF_SECONDS)
+            return fetch(url)  # one retry only; a second failure propagates
+    return wrapped
+
+
 NO_SNOW = "no snow in the window; the scores carry no information"
 
 
@@ -119,6 +150,10 @@ def main(argv=None) -> int:
             parser.error(f"unknown pair(s): {', '.join(unknown)}")
         pairs = [p for p in pairs if p in wanted]
 
+    original_fetch, original_timeout = grading.fetch_json, grading.FETCH_TIMEOUT
+    grading.fetch_json = resilient(original_fetch)
+    grading.FETCH_TIMEOUT = REQUEST_TIMEOUT
+    stats["retries"] = 0
     started = datetime.now(timezone.utc)
     results: dict[str, dict] = {}
     stopped = False
@@ -137,9 +172,11 @@ def main(argv=None) -> int:
             results[name] = {"ok": False, "error": f"{type(exc).__name__}: {exc}", "receipt": None}
 
     finished = datetime.now(timezone.utc)
+    grading.fetch_json, grading.FETCH_TIMEOUT = original_fetch, original_timeout
     with (out_dir / "runs.jsonl").open("a") as handle:
         handle.write(json.dumps({
             "start_utc": started.isoformat(), "finish_utc": finished.isoformat(),
+            "timeout_retries": stats["retries"],
             "pairs": {n: {k: r[k] for k in ("ok", "error", "receipt")} for n, r in results.items()},
         }, sort_keys=True) + "\n")
     write_latest(out_dir, results, finished.strftime("%Y-%m-%d %H:%M"))

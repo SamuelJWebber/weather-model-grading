@@ -50,9 +50,12 @@ LOCATIONS = {
 }
 
 
+FETCH_TIMEOUT = 60  # seconds; scripts/daily_grade.py lowers it for its own run
+
+
 def fetch_json(url: str) -> dict[str, Any]:
     req = Request(url, headers={"User-Agent": USER_AGENT})
-    with urlopen(req, timeout=60) as resp:
+    with urlopen(req, timeout=FETCH_TIMEOUT) as resp:
         return json.load(resp)
 
 

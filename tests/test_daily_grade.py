@@ -14,6 +14,9 @@ spec = importlib.util.spec_from_file_location("daily_grade", SCRIPT)
 daily = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(daily)
 
+daily.PAUSE_SECONDS = 0
+daily.RETRY_BACKOFF_SECONDS = 0
+
 DAYS = [f"2026-11-{d:02d}" for d in range(10, 22)]
 
 
@@ -106,3 +109,43 @@ def test_regrading_the_same_day_replaces_summaries_and_never_double_counts(tmp_p
     assert len((out / "runs.jsonl").read_text().splitlines()) == 2
     latest = (out / "LATEST.md").read_text()
     assert latest.count("## New York City: temperature_2m") == 1
+
+
+def test_one_retry_for_a_handshake_timeout_but_never_for_429(tmp_path, monkeypatch):
+    import ssl
+    from urllib.error import URLError
+    state = {"n": 0}
+
+    def flaky(url):
+        state["n"] += 1
+        if state["n"] == 1:
+            raise URLError(ssl.SSLError("_ssl.c:994: The handshake operation timed out"))
+        return mock_provider(url)
+    monkeypatch.setattr(grading, "fetch_json", flaky)
+    out = tmp_path / "daily"
+    assert daily.main(["--output-dir", str(out), "--only", "nyc:temperature_2m"]) == 0
+    assert json.loads((out / "runs.jsonl").read_text())["timeout_retries"] == 1
+
+    calls = []
+
+    def limited(url):
+        calls.append(url)
+        raise HTTPError(url, 429, "Too Many Requests", {}, None)
+    monkeypatch.setattr(grading, "fetch_json", limited)
+    assert daily.main(["--output-dir", str(tmp_path / "d2")]) == 1
+    assert len(calls) == 1
+
+
+def test_two_timeouts_in_a_row_still_fail_the_pair_and_exit_1(tmp_path, monkeypatch):
+    import ssl
+    from urllib.error import URLError
+    calls = []
+
+    def dead(url):
+        calls.append(url)
+        raise URLError(ssl.SSLError("_ssl.c:994: The handshake operation timed out"))
+    monkeypatch.setattr(grading, "fetch_json", dead)
+    out = tmp_path / "daily"
+    assert daily.main(["--output-dir", str(out), "--only", "nyc:temperature_2m"]) == 1
+    assert len(calls) == 2
+    assert not json.loads((out / "runs.jsonl").read_text())["pairs"]["nyc:temperature_2m"]["ok"]
