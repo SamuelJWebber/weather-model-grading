@@ -169,3 +169,47 @@ def test_replay_store_forbids_fetch(tmp_path):
     store = alps.RawStore(tmp_path, allow_fetch=False)
     with pytest.raises(RuntimeError):
         store.get("x", "https://example.invalid")
+
+
+def _daily_receipt(received: str, temps_f: list, start_local: str = "2026-11-24T00:00"):
+    hourly = {"time": _hours(start_local, len(temps_f)),
+              "temperature_2m_previous_day1": temps_f}
+    return json.dumps({"location": {"timezone": "Europe/Zurich", "lat": 46.63, "lon": 8.59},
+                       "forecasts": [{"model": "m", "lead_days": 1, "received_utc": received,
+                                      "response": {"hourly": hourly, "hourly_units": {
+                                          "temperature_2m_previous_day1": "°F"}}}]}).encode()
+
+
+def test_daily_receipt_to_utc_celsius_and_fetch_cutoff():
+    # local 00:00 CET = 23:00 UTC the day before; fetched at 02:30 UTC on the 24th
+    body = _daily_receipt("2026-11-24T02:30:00+00:00", [32.0, 41.0, 50.0, 59.0, 68.0])
+    out = alps.hourly_forecasts({"daily_temperature_2m:aaaa": body}, "temperature_2m")
+    assert out[("m", 1)] == {"2026-11-23T23:00": 0.0, "2026-11-24T00:00": 5.0,
+                             "2026-11-24T01:00": 10.0, "2026-11-24T02:00": 15.0}
+
+
+def test_daily_receipts_later_fetch_wins_and_conflicts_recorded():
+    early = _daily_receipt("2026-11-24T12:00:00+00:00", [32.0, 32.0])
+    late = _daily_receipt("2026-11-25T12:00:00+00:00", [32.0, 50.0])
+    conflicts = []
+    out = alps.hourly_forecasts({"daily_temperature_2m:b": late, "daily_temperature_2m:a": early},
+                                "temperature_2m", conflicts)
+    assert out[("m", 1)]["2026-11-24T00:00"] == 10.0
+    assert len(conflicts) == 1 and conflicts[0]["earlier"] == 0.0
+
+
+def test_committed_alps_artifacts_replay_offline(monkeypatch):
+    """Every results/grading_alps-* file regrades from saved inputs, no network."""
+    def no_net(*a, **k):
+        raise AssertionError("network used during replay")
+    monkeypatch.setattr(alps, "urlopen", no_net)
+    root = Path(__file__).resolve().parent.parent
+    monkeypatch.chdir(root)
+    receipts = sorted(Path("results/raw/alps").glob("receipt_*.json"))
+    assert receipts, "no Alps receipt committed"
+    graded = set()
+    for receipt in receipts:
+        results = alps.replay(receipt)  # raises if any saved row differs
+        graded |= {f"grading_alps-{k}_{v.replace('_2m', '')}_{results['window'][1]}.json"
+                   for k, s in results["stations"].items() for v in s["variables"]}
+    assert {p.name for p in Path("results").glob("grading_alps-*.json")} <= graded

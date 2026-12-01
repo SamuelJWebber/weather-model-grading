@@ -191,7 +191,12 @@ def _http_get(url: str) -> bytes:
 
 
 def load_raw(record: Mapping[str, Any], base: str | Path = ".") -> bytes:
-    body = gzip.decompress((Path(base) / record["path"]).read_bytes())
+    data = (Path(base) / record["path"]).read_bytes()
+    if record.get("kind") == "repo_daily_receipt":  # sha256 names the .gz itself
+        if hashlib.sha256(data).hexdigest() != record["sha256"]:
+            raise ValueError(f"daily receipt differs from its sha256: {record['path']}")
+        return gzip.decompress(data)
+    body = gzip.decompress(data)
     if hashlib.sha256(body).hexdigest() != record["sha256"]:
         raise ValueError(f"raw file differs from its sha256: {record['path']}")
     return body
@@ -294,9 +299,68 @@ def enrich_rows(rows: list[dict], forecasts, actual, variable: str) -> list[dict
     return out
 
 
+def _to_utc_labels(times: list[str], tz: str) -> list[str]:
+    from zoneinfo import ZoneInfo
+    zone = ZoneInfo(tz)
+    return [datetime.fromisoformat(t).replace(tzinfo=zone).astimezone(utc_zone.utc)
+            .strftime("%Y-%m-%dT%H:%M") for t in times]
+
+
+def hourly_forecasts(bodies: Mapping[str, bytes], variable: str,
+                     conflicts: list | None = None
+                     ) -> dict[tuple[str, int], dict[str, float]]:
+    """Hourly UTC forecast values per (model, lead), °C for temperature.
+
+    Accepts direct previous-runs pulls (role forecast_<model>, timezone GMT)
+    and the repo's daily-run receipts (role daily_<variable>:<sha8>), which
+    hold local-time hourly values, temperature in °F. Where receipts overlap,
+    the one fetched LATER wins (the newest hours of a pull can still be
+    revised); hours at or after a receipt's fetch time are dropped; every
+    remaining disagreement over 0.06 is appended to `conflicts`.
+    """
+    chunks = []  # (received_utc, key, utc_times, values, fahrenheit)
+    for role, body in bodies.items():
+        if role.startswith("forecast_"):
+            h = json.loads(body)["hourly"]
+            for lead in LEADS:
+                chunks.append(("", (role[len("forecast_"):], lead), h["time"],
+                               h[f"{variable}_previous_day{lead}"], False))
+        elif role.startswith(f"daily_{variable}:"):
+            receipt = json.loads(body)
+            tz = receipt["location"]["timezone"]
+            for rec in receipt["forecasts"]:
+                h = rec["response"]["hourly"]
+                units = rec["response"].get("hourly_units", {})
+                name = f"{variable}_previous_day{rec['lead_days']}"
+                fahrenheit = variable == "temperature_2m" and "F" in units.get(name, "°F")
+                received = rec.get("received_utc", "")
+                # hours at or after the fetch are not real lead-N values (the API
+                # fills them provisionally; seen 2026-12-01: flat values later
+                # revised by up to 9 °C), so a receipt only counts for its past
+                cutoff = received[:16].replace(" ", "T") if received else "9999"
+                pairs = [(t, v) for t, v in zip(_to_utc_labels(h["time"], tz), h[name])
+                         if t < cutoff]
+                chunks.append((received, (rec["model"], rec["lead_days"]),
+                               [t for t, _ in pairs], [v for _, v in pairs], fahrenheit))
+    out: dict[tuple[str, int], dict[str, float]] = {}
+    for received, key, times, values, fahrenheit in sorted(chunks, key=lambda c: (c[0], c[1])):
+        series = out.setdefault(key, {})
+        for t, v in zip(times, values):
+            if v is None:
+                continue
+            v = float(v)
+            if fahrenheit:
+                v = round((v - 32.0) * 5.0 / 9.0, 2)
+            if t in series and abs(series[t] - v) > 0.06 and conflicts is not None:
+                conflicts.append({"model": key[0], "lead_days": key[1], "time_utc": t,
+                                  "earlier": series[t], "later": v, "later_fetch": received})
+            series[t] = v
+    return out
+
+
 def score_station(key: str, bodies: Mapping[str, bytes], start: str, end: str
                   ) -> dict[str, Any]:
-    """Grade every model/lead and the archive against one station, both variables."""
+    """Grade every model/lead (and the archive, when pulled) against one station."""
     st = STATIONS[key]
     actuals = station_actuals(key, bodies)
     result: dict[str, Any] = {"station": key, "variables": {}}
@@ -306,29 +370,29 @@ def score_station(key: str, bodies: Mapping[str, bytes], start: str, end: str
         lagged_start = (date.fromisoformat(start) - timedelta(days=max(LEADS))).isoformat()
         actual = {d: v for d, v in actuals[variable].items() if lagged_start <= d <= end}
         forecasts = {}
-        for model in MODELS:
-            payload = json.loads(bodies[f"forecast_{model}"])
-            h = payload["hourly"]
-            for lead in LEADS:
-                series = window_aggregate(h["time"], h[f"{variable}_previous_day{lead}"],
-                                          start_h, reduce)
-                forecasts[model, lead] = {d: v for d, v in series.items() if in_window(d)}
+        conflicts: list = []
+        for (model, lead), series in hourly_forecasts(bodies, variable, conflicts).items():
+            times = sorted(series)
+            agg = window_aggregate(times, [series[t] for t in times], start_h, reduce)
+            forecasts[model, lead] = {d: v for d, v in agg.items() if in_window(d)}
         rows = enrich_rows(grade(forecasts, actual), forecasts, actual, variable)
-        arch = json.loads(bodies["archive"])["hourly"]
-        arch_series = {d: v for d, v in window_aggregate(
-            arch["time"], arch[variable], start_h, reduce).items() if in_window(d)}
         target = {d: v for d, v in actual.items() if in_window(d)}
-        result["variables"][variable] = {
-            "window_start_hour_utc": start_h, "reduce": reduce,
-            "station_days": len(target),
-            "rows": rows,
-            "archive_vs_station": score_series(arch_series, target),
-        }
-        if variable == "snowfall":
-            result["variables"][variable]["archive_vs_station"]["total_archive_cm"] = round(
-                sum(arch_series[d] for d in target if d in arch_series), 1)
-            result["variables"][variable]["archive_vs_station"]["total_obs_cm"] = round(
-                sum(target.values()), 1)
+        block = {"window_start_hour_utc": start_h, "reduce": reduce,
+                 "station_days": len(target), "rows": rows, "archive_vs_station": None,
+                 "receipt_overlap_conflicts": {"count": len(conflicts),
+                                               "max_abs": round(max((abs(c["later"] - c["earlier"])
+                                                                     for c in conflicts), default=0.0), 2),
+                                               "examples": conflicts[:5]}}
+        if "archive" in bodies:
+            arch = json.loads(bodies["archive"])["hourly"]
+            arch_series = {d: v for d, v in window_aggregate(
+                arch["time"], arch[variable], start_h, reduce).items() if in_window(d)}
+            block["archive_vs_station"] = score_series(arch_series, target)
+            if variable == "snowfall":
+                block["archive_vs_station"]["total_archive_cm"] = round(
+                    sum(arch_series[d] for d in target if d in arch_series), 1)
+                block["archive_vs_station"]["total_obs_cm"] = round(sum(target.values()), 1)
+        result["variables"][variable] = block
     return result
 
 
@@ -373,6 +437,54 @@ def collect(start: str, end: str, raw_root: str | Path,
             "inputs": store.records}
 
 
+def _km(a, b) -> float:
+    import math
+    lat1, lon1, lat2, lon2 = map(math.radians, (*a, *b))
+    h = (math.sin((lat2 - lat1) / 2) ** 2
+         + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2)
+    return 6371.0 * 2 * math.asin(math.sqrt(h))
+
+
+RESORT_LABELS = {"zermatt": "Zermatt, CH", "andermatt": "Andermatt, CH",
+                 "st_anton": "St. Anton am Arlberg, AT"}
+
+
+def receipt_from_saved(start: str, end: str, raw_root: str | Path,
+                       station_files: list[dict[str, str]],
+                       daily_dir: str | Path = "results/daily/raw/daily-inputs"
+                       ) -> dict[str, Any]:
+    """Build a receipt without any network: station files already downloaded
+    (role, url, local path, fetched note) plus the daily run's saved Open-Meteo
+    receipts for the three resorts. Station bytes are copied into raw_root."""
+    raw_root = Path(raw_root)
+    inputs = []
+    for f in station_files:
+        body = Path(f["local_path"]).read_bytes()
+        digest = hashlib.sha256(body).hexdigest()
+        path = raw_root / f"{digest}.gz"
+        if not path.exists():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(gzip.compress(body, mtime=0))
+        inputs.append({"role": f["role"], "url": f["url"], "sha256": digest,
+                       "path": path.as_posix(), "bytes": len(body),
+                       "fetched_utc": f["fetched_utc"]})
+    for gz in sorted(Path(daily_dir).glob("*.json.gz")):
+        data = gz.read_bytes()
+        rec = json.loads(gzip.decompress(data))
+        for key, label in RESORT_LABELS.items():
+            if rec["location"]["label"] == label:
+                inputs.append({"role": f"{key}:daily_{rec['variable']}:{gz.name[:8]}",
+                               "kind": "repo_daily_receipt", "path": gz.as_posix(),
+                               "sha256": hashlib.sha256(data).hexdigest(),
+                               "url": "see the receipt's own forecast URLs"})
+    return {"format": RECEIPT_FORMAT, "window": [start, end],
+            "forecast_source": "the daily run's saved Open-Meteo previous-runs receipts "
+                               "(resort points); no new forecast request",
+            "attribution": "Source: MeteoSwiss (CC BY 4.0); GeoSphere Austria (CC BY 4.0); "
+                           "Open-Meteo (CC BY 4.0)",
+            "inputs": inputs}
+
+
 def grade_receipt(receipt: Mapping[str, Any], base: str | Path = ".") -> dict[str, Any]:
     """Offline: parse saved raw inputs and grade all stations."""
     start, end = receipt["window"]
@@ -389,7 +501,14 @@ def grade_receipt(receipt: Mapping[str, Any], base: str | Path = ".") -> dict[st
     for i, (key, bodies) in enumerate(by_station.items()):
         st = STATIONS[key]
         res = score_station(key, bodies, start, end)
-        grid = json.loads(bodies[f"forecast_{MODELS[0]}"]).get("elevation")
+        fc = next(v for k, v in sorted(bodies.items())
+                  if k.startswith(("forecast_", "daily_")))
+        fc = json.loads(fc)
+        grid = fc.get("elevation") or fc["forecasts"][0]["response"].get("elevation")
+        point = (fc["location"]["lat"], fc["location"]["lon"]) if "location" in fc \
+            else (st["lat"], st["lon"])
+        res["forecast_point"] = {"lat": point[0], "lon": point[1],
+                                 "km_from_station": round(_km(point, (st["lat"], st["lon"])), 2)}
         res["elevation"] = {
             "station_m": st["elevation_m"],
             "open_meteo_dem_m": elevation[list(STATIONS).index(key)] if elevation else None,

@@ -1,0 +1,122 @@
+{
+ "attribution": "Source: MeteoSwiss (CC BY 4.0); GeoSphere Austria (CC BY 4.0); Open-Meteo (CC BY 4.0)",
+ "forecast_source": "the daily run's saved Open-Meteo previous-runs receipts (resort points); no new forecast request",
+ "format": "wxgrade-alps-inputs-v1",
+ "inputs": [
+  {
+   "bytes": 38,
+   "fetched_utc": "2026-12-01T11:48Z",
+   "path": "results/raw/alps/4faa31362f6ca4a22f509e268f420775a2eedc6a6018118bd4848c041cc37d0c.gz",
+   "role": "elevation",
+   "sha256": "4faa31362f6ca4a22f509e268f420775a2eedc6a6018118bd4848c041cc37d0c",
+   "url": "https://api.open-meteo.com/v1/elevation?latitude=46.029272%2C46.630914%2C47.13139&longitude=7.752433%2C8.580553%2C10.26667"
+  },
+  {
+   "bytes": 9723,
+   "fetched_utc": "2026-12-01T11:42:53Z",
+   "path": "results/raw/alps/de04c2ff53314b42145e5924d7705fc105d3106b5774c8fa71e2d35130dbbc83.gz",
+   "role": "zermatt:station_snow",
+   "sha256": "de04c2ff53314b42145e5924d7705fc105d3106b5774c8fa71e2d35130dbbc83",
+   "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-nime/zer/ogd-nime_zer_d_recent.csv"
+  },
+  {
+   "bytes": 51725,
+   "fetched_utc": "2026-12-01T11:43:00Z",
+   "path": "results/raw/alps/9f1797e58c64f7d241d618145b1c802829bbb1552d530231c096815ced4b87a1.gz",
+   "role": "zermatt:station_temp",
+   "sha256": "9f1797e58c64f7d241d618145b1c802829bbb1552d530231c096815ced4b87a1",
+   "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-smn/zer/ogd-smn_zer_d_recent.csv"
+  },
+  {
+   "bytes": 9832,
+   "fetched_utc": "2026-12-01T11:42:56Z",
+   "path": "results/raw/alps/3b40ee3013a157913f64c970f0346a635ef57b3edc66697c293d27e33ca604d7.gz",
+   "role": "andermatt:station_snow",
+   "sha256": "3b40ee3013a157913f64c970f0346a635ef57b3edc66697c293d27e33ca604d7",
+   "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-nime/ant/ogd-nime_ant_d_recent.csv"
+  },
+  {
+   "bytes": 52047,
+   "fetched_utc": "2026-12-01T11:43:03Z",
+   "path": "results/raw/alps/ac3c51f0bc8de47b9f5f40465c6a8b30f56f7d42734c15d2440b7477351f1a1b.gz",
+   "role": "andermatt:station_temp",
+   "sha256": "ac3c51f0bc8de47b9f5f40465c6a8b30f56f7d42734c15d2440b7477351f1a1b",
+   "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-smn/ant/ogd-smn_ant_d_recent.csv"
+  },
+  {
+   "bytes": 2882,
+   "fetched_utc": "2026-12-01T11:44:03Z",
+   "path": "results/raw/alps/ebfc230bef513bf892a520cd614debee48a4d5d4903d33b2b2c2eeb67326de26.gz",
+   "role": "st_anton:station_all",
+   "sha256": "ebfc230bef513bf892a520cd614debee48a4d5d4903d33b2b2c2eeb67326de26",
+   "url": "https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v2-1d?parameters=tlmax%2Ctlmax_flag%2Crr%2Crr_flag%2Cshneu_manu%2Cshneu_manu_flag%2Csh%2Csh_manu&station_ids=119&start=2026-10-15&end=2026-11-30&output_format=csv"
+  },
+  {
+   "kind": "repo_daily_receipt",
+   "path": "results/daily/raw/daily-inputs/17ebd6cd73567acf521d962d55d2a29aff94e8d9bf5197301e886dba6042e285.json.gz",
+   "role": "st_anton:daily_temperature_2m:17ebd6cd",
+   "sha256": "17ebd6cd73567acf521d962d55d2a29aff94e8d9bf5197301e886dba6042e285",
+   "url": "see the receipt's own forecast URLs"
+  },
+  {
+   "kind": "repo_daily_receipt",
+   "path": "results/daily/raw/daily-inputs/1bb504e746e1c176123a56b4ccce0b6c72f7dee91819478bd09bcd6ebf0390cd.json.gz",
+   "role": "zermatt:daily_temperature_2m:1bb504e7",
+   "sha256": "1bb504e746e1c176123a56b4ccce0b6c72f7dee91819478bd09bcd6ebf0390cd",
+   "url": "see the receipt's own forecast URLs"
+  },
+  {
+   "kind": "repo_daily_receipt",
+   "path": "results/daily/raw/daily-inputs/1e2d02b1f3cfcb5d7ce2d124d7836e8d563ceebf19b51e14b1639a5310cad675.json.gz",
+   "role": "st_anton:daily_snowfall:1e2d02b1",
+   "sha256": "1e2d02b1f3cfcb5d7ce2d124d7836e8d563ceebf19b51e14b1639a5310cad675",
+   "url": "see the receipt's own forecast URLs"
+  },
+  {
+   "kind": "repo_daily_receipt",
+   "path": "results/daily/raw/daily-inputs/38ad2b08b7961d3cdb39abc0d676441c1e4c1d7b2b29923c666171c681f35ade.json.gz",
+   "role": "andermatt:daily_snowfall:38ad2b08",
+   "sha256": "38ad2b08b7961d3cdb39abc0d676441c1e4c1d7b2b29923c666171c681f35ade",
+   "url": "see the receipt's own forecast URLs"
+  },
+  {
+   "kind": "repo_daily_receipt",
+   "path": "results/daily/raw/daily-inputs/53557e9db1659e061373d9c5280e30f558eb9e9c728ce94cd5f7d7eecbc72ce5.json.gz",
+   "role": "zermatt:daily_snowfall:53557e9d",
+   "sha256": "53557e9db1659e061373d9c5280e30f558eb9e9c728ce94cd5f7d7eecbc72ce5",
+   "url": "see the receipt's own forecast URLs"
+  },
+  {
+   "kind": "repo_daily_receipt",
+   "path": "results/daily/raw/daily-inputs/a396543080db1922d61832f65c870e2145acf89b20d54814bc1718c747c0fadb.json.gz",
+   "role": "andermatt:daily_temperature_2m:a3965430",
+   "sha256": "a396543080db1922d61832f65c870e2145acf89b20d54814bc1718c747c0fadb",
+   "url": "see the receipt's own forecast URLs"
+  },
+  {
+   "kind": "repo_daily_receipt",
+   "path": "results/daily/raw/daily-inputs/a80bb5a99b9937e814a8d044d6875be31c049e1f9964e89773e31c1efef07e86.json.gz",
+   "role": "st_anton:daily_temperature_2m:a80bb5a9",
+   "sha256": "a80bb5a99b9937e814a8d044d6875be31c049e1f9964e89773e31c1efef07e86",
+   "url": "see the receipt's own forecast URLs"
+  },
+  {
+   "kind": "repo_daily_receipt",
+   "path": "results/daily/raw/daily-inputs/b35a354a6cce4ef4d71fa87b29d8e88ee7ab02ccde1aef683a785afcbecf68f0.json.gz",
+   "role": "zermatt:daily_temperature_2m:b35a354a",
+   "sha256": "b35a354a6cce4ef4d71fa87b29d8e88ee7ab02ccde1aef683a785afcbecf68f0",
+   "url": "see the receipt's own forecast URLs"
+  },
+  {
+   "kind": "repo_daily_receipt",
+   "path": "results/daily/raw/daily-inputs/baf5d7c3dd72a0792688b0f80d0bc05f7da5fa20f8af03df5c59255a1f3382dd.json.gz",
+   "role": "andermatt:daily_temperature_2m:baf5d7c3",
+   "sha256": "baf5d7c3dd72a0792688b0f80d0bc05f7da5fa20f8af03df5c59255a1f3382dd",
+   "url": "see the receipt's own forecast URLs"
+  }
+ ],
+ "window": [
+  "2026-11-23",
+  "2026-11-30"
+ ]
+}
