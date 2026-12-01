@@ -600,3 +600,33 @@ def summary_table(results: Mapping[str, Any]) -> list[dict]:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+def readme_tables(results_dir: str | Path = "results", end: str = "2026-11-30") -> str:
+    """Markdown tables built from the saved grading files (README must match)."""
+    lines = []
+    for variable, unit in (("snowfall", "cm"), ("temperature", "°C")):
+        lines.append(f"**{'Snowfall' if variable == 'snowfall' else 'Daily high'} ({unit}), "
+                     "station window, n paired days, MAE [90% bootstrap], bias, persistence MAE"
+                     + (", forecast/observed total" if variable == "snowfall" else "") + "**")
+        lines.append("")
+        head = "| Site | Model | Lead | n | MAE [90%] | Bias | Persist. MAE |"
+        sep = "|---|---|---|---|---|---|---|"
+        if variable == "snowfall":
+            head += " Total f/o |"
+            sep += "---|"
+        lines += [head, sep]
+        for key in STATIONS:
+            g = json.loads((Path(results_dir) / f"grading_alps-{key}_{variable}_{end}.json").read_text())
+            for r in g["rows"]:
+                if r["n"] == 0:
+                    continue
+                lo, hi = r["mae_90"]
+                row = (f"| {key} | {r['model']} | {r['lead_days']} | {r['n']} | "
+                       f"{r['mae']:.2f} [{lo:.2f}, {hi:.2f}] | {r['bias']:+.2f} | "
+                       f"{r['persistence_mae']:.2f} |")
+                if variable == "snowfall":
+                    row += f" {r['total_pred_cm']:.1f}/{r['total_obs_cm']:.1f} |"
+                lines.append(row)
+        lines.append("")
+    return "\n".join(lines).rstrip() + "\n"

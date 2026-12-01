@@ -213,3 +213,9 @@ def test_committed_alps_artifacts_replay_offline(monkeypatch):
         graded |= {f"grading_alps-{k}_{v.replace('_2m', '')}_{results['window'][1]}.json"
                    for k, s in results["stations"].items() for v in s["variables"]}
     assert {p.name for p in Path("results").glob("grading_alps-*.json")} <= graded
+
+
+def test_readme_tables_equal_artifacts():
+    root = Path(__file__).resolve().parent.parent
+    readme = (root / "README.md").read_text()
+    assert alps.readme_tables(root / "results") in readme
