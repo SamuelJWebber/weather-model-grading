@@ -1,0 +1,208 @@
+{
+  "checked_utc": "2026-12-01",
+  "evidence_files": {
+    "meteoswiss_ogd-smn_meta_parameters.csv": {
+      "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-smn/ogd-smn_meta_parameters.csv",
+      "sha256": "20200981012252d767c0683045af62743c4f138b07d58fc9fb8bb906eef9f829",
+      "bytes": 50180,
+      "fetched_utc": "2026-12-01 (exploratory pull, this session)"
+    },
+    "meteoswiss_ogd-smn_meta_stations.csv": {
+      "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-smn/ogd-smn_meta_stations.csv",
+      "sha256": "8087e755a9ec71b50313bd9be61d1159c53afb03fa34b9750fae49dcc111854b",
+      "bytes": 151779,
+      "fetched_utc": "2026-12-01 (exploratory pull, this session)"
+    },
+    "meteoswiss_ogd-nime_meta_parameters.csv": {
+      "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-nime/ogd-nime_meta_parameters.csv",
+      "sha256": "f76c11be4130d67b2b9764472ee5a0a7745563d625fa365dc21e14185fdd267b",
+      "bytes": 4978,
+      "fetched_utc": "2026-12-01 (exploratory pull, this session)"
+    },
+    "meteoswiss_ogd-nime_meta_stations.csv": {
+      "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-nime/ogd-nime_meta_stations.csv",
+      "sha256": "bcc4c307771b003df516fc299725a2252667c34cf392ed7f39ec371a71009d9c",
+      "bytes": 253394,
+      "fetched_utc": "2026-12-01 (exploratory pull, this session)"
+    },
+    "geosphere_klima-v2-1d_metadata.json": {
+      "url": "https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v2-1d/metadata",
+      "sha256": "30ceae658232878ecfc2f80afd115fa7f78009cac68ed14f1ebcbf9539621480",
+      "bytes": 343742,
+      "fetched_utc": "2026-12-01 (exploratory pull, this session)"
+    },
+    "geosphere_klima-v2-1d_arlberg_2026-11.csv": {
+      "url": "https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v2-1d?parameters=tlmax,rr,shneu_manu,shneu_manu_flag,sh,sh_manu&station_ids=14305,14310,14311&start=2026-11-01&end=2026-11-30&output_format=csv",
+      "sha256": "bf613e4f2963dad61d73092e5fd3af0cac3dadd4b406c600758e77b6b0aecd42",
+      "bytes": 4200,
+      "fetched_utc": "2026-12-01 (exploratory pull, this session)"
+    }
+  },
+  "definitions": {
+    "meteoswiss_ogd-smn": {
+      "htoautd0": {
+        "de": "Schneehöhe (automatisch gemessen); Morgenmessung von 6 UTC",
+        "en": "Snow depth (automatic measurement); morning measurement at 6 UTC",
+        "unit": "cm"
+      },
+      "rka150d0": {
+        "de": "Niederschlag; Tagessumme 0 UTC - 0 UTC",
+        "en": "Precipitation; daily total 0 UTC - 0 UTC",
+        "unit": "mm"
+      },
+      "rre150d0": {
+        "de": "Niederschlag; Tagessumme 6 UTC - 6 UTC Folgetag",
+        "en": "Precipitation; daily total 6 UTC - 6 UTC following day",
+        "unit": "mm"
+      },
+      "tre200dx": {
+        "de": "Lufttemperatur 2 m über Boden; Tagesmaximum",
+        "en": "Air temperature 2 m above ground; daily maximum",
+        "unit": "°C"
+      }
+    },
+    "meteoswiss_ogd-nime": {
+      "hns000d0": {
+        "de": "Neuschneehöhe; Tagessumme 6 UTC - 6 UTC Folgetag",
+        "en": "Fresh snow; daily total 6 UTC - 6 UTC following day",
+        "unit": "cm"
+      },
+      "hto000d0": {
+        "de": "Schneehöhe; Morgenmessung von 6 UTC",
+        "en": "Snow depth; morning measurement at 6 UTC",
+        "unit": "cm"
+      },
+      "rre150d0": {
+        "de": "Niederschlag; Tagessumme 6 UTC - 6 UTC Folgetag",
+        "en": "Precipitation; daily total 6 UTC - 6 UTC following day",
+        "unit": "mm"
+      }
+    },
+    "geosphere_klima-v2-1d": {
+      "rr": {
+        "name": "rr",
+        "long_name": "Niederschlag 24h Summe",
+        "description": "Niederschlag, 24-Stundensumme der Einminutenwerte von 06:01 UTC bis 06:00 UTC des Folgetags, -1=kein Niederschlag, 0=weniger als 1/10 mm",
+        "unit": "mm"
+      },
+      "sh": {
+        "name": "sh",
+        "long_name": "Gesamtschneehöhe, Schneepegelmessung",
+        "description": "Gesamtschneehöhe, aus automatischer Schneepegelmessung, Offset korrigiert, zum Beobachtungstermin I (06 UTC), -1=kein Schnee",
+        "unit": "cm"
+      },
+      "shneu_manu": {
+        "name": "shneu_manu",
+        "long_name": "Neuschneehöhe, Handmessung",
+        "description": "Neuschneehöhe, 24-Stundensumme, Handmessung zum Beobachtungstermin I (06 UTC), -1=kein Schnee",
+        "unit": "cm"
+      },
+      "tlmax": {
+        "name": "tlmax",
+        "long_name": "Lufttemperatur 2m Maximalwert",
+        "description": "Lufttemperatur in 2m Höhe, Maximum der Zehnminutenwerte (tlmax) von 18:10 UTC Vortag - 18:00 UTC aktueller Tag",
+        "unit": "°C"
+      }
+    }
+  },
+  "documentation": {
+    "meteoswiss": "opendatadocs.meteoswiss.ch/general/download: 'All reference time stamps at MeteoSwiss are in UTC'; daily values: 'from 00:00 to 23:50 of the according date', precipitation and snow '6:00 UTC until 5:50 UTC tomorrow'; 'the time stamp defines the beginning of the interval'. Licence CC BY 4.0, 'Source: MeteoSwiss'; no numeric rate limit, 'excessive use ... is prohibited'.",
+    "geosphere": "dataset.api.hub.geosphere.at docs: CC BY 4.0; '5 requests per second and 240 requests per hour', 429 when exceeded."
+  },
+  "station_choice": {
+    "zermatt": "MeteoSwiss ZER (46.0293, 7.7524, 1638 m): manual network ogd-nime (hns000d0) and automatic ogd-smn (tre200dx, htoautd0) at the same site.",
+    "andermatt": "MeteoSwiss ANT (46.6309, 8.5806, 1435 m): same as Zermatt. GUE (Guetsch, 2286 m) is automatic only, no new snow.",
+    "st_anton": "GeoSphere 119 St. Anton am Arlberg (47.1314, 10.2667, 1304 m). shneu_manu (manual new snow) is empty from 2026-11-19 onward, so snowfall truth is a PROXY: 24 h increase of automatic 06 UTC depth sh. Rejected: Langen am Arlberg 14310 manual series (flag 0 = unchecked; shneu_manu 6.0 on three straight days while sh_manu went 6 -> 6 -> 19; its depth jumps a day before the automatic 14311 next to it). Galzig 14305 (2079 m) reports no snow parameters."
+  },
+  "alignment": {
+    "meteoswiss_new_snow": "station day D = D 06:00 -> D+1 06:00 UTC; forecast hourly snowfall labels in (D 06:00, D+1 06:00] UTC summed.",
+    "meteoswiss_tmax": "D 00:00 -> D 23:50 UTC; forecast hourly temperature at D 00:00..23:00 UTC, max.",
+    "geosphere_tmax": "tlmax = D-1 18:10 -> D 18:00 UTC; forecast hourly temperature at D-1 19:00..D 18:00 UTC, max.",
+    "geosphere_depth_proxy": "sh at 06 UTC; proxy(D) = max(0, sh(D+1) - sh(D)), same window as the MeteoSwiss new snow.",
+    "differs_from_grade_py": "grade._daily_forecast uses local calendar days (API timezone parameter). The stations do not, so alps.py pulls forecasts in GMT and aggregates into each station's window."
+  },
+  "consistency_checks": {
+    "zer_new_snow_then_next_morning_depth_rise": {
+      "days_with_hns_ge_5": 12,
+      "depth_rose_next_morning": 10,
+      "examples": [
+        [
+          "17.02.2026",
+          5.0,
+          -11.0
+        ],
+        [
+          "18.02.2026",
+          5.0,
+          -4.0
+        ],
+        [
+          "14.03.2026",
+          47.0,
+          44.0
+        ],
+        [
+          "30.03.2026",
+          8.0,
+          5.0
+        ],
+        [
+          "19.11.2026",
+          10.0,
+          8.0
+        ],
+        [
+          "20.11.2026",
+          6.0,
+          4.0
+        ]
+      ]
+    },
+    "zer_rre150d0_label": {
+      "days_rka_ge_1mm": 76,
+      "consistent_if_label_is_window_START (rka(D) <= rre(D-1)+rre(D))": 76,
+      "consistent_if_label_is_window_END (rka(D) <= rre(D)+rre(D+1))": 53
+    },
+    "ant_new_snow_then_next_morning_depth_rise": {
+      "days_with_hns_ge_5": 24,
+      "depth_rose_next_morning": 22,
+      "examples": [
+        [
+          "31.03.2026",
+          7.0,
+          -15.0
+        ],
+        [
+          "11.05.2026",
+          6.0,
+          6.0
+        ],
+        [
+          "20.11.2026",
+          19.0,
+          19.0
+        ],
+        [
+          "22.11.2026",
+          14.0,
+          9.0
+        ],
+        [
+          "23.11.2026",
+          17.0,
+          15.0
+        ],
+        [
+          "26.11.2026",
+          14.0,
+          10.0
+        ]
+      ]
+    },
+    "ant_rre150d0_label": {
+      "days_rka_ge_1mm": 98,
+      "consistent_if_label_is_window_START (rka(D) <= rre(D-1)+rre(D))": 98,
+      "consistent_if_label_is_window_END (rka(D) <= rre(D)+rre(D+1))": 69
+    }
+  }
+}

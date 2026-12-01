@@ -178,8 +178,13 @@ class RawStore:
         return body
 
 
+PAUSE_S = 2.0  # between requests; GeoSphere documents 240/hour, MeteoSwiss no number
+
+
 def _http_get(url: str) -> bytes:
     """One request, project User-Agent; any HTTP error propagates (no retry)."""
+    import time
+    time.sleep(PAUSE_S)
     req = Request(url, headers={"User-Agent": USER_AGENT})
     with urlopen(req, timeout=60) as resp:
         return resp.read()
