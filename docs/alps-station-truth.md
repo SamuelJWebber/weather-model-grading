@@ -78,8 +78,8 @@ sha256 and URL, plus `alps_contract_verdict_2026-12-01.json`.
   or after each fetch; 0 conflicts remain. The daily run is not affected, because it scores
   only days up to local yesterday.
 - **ECMWF IFS snowfall is all null in the Previous Runs API.** `ecmwf_ifs025`
-  `snowfall_previous_dayN` returns nulls in every receipt, so the daily run's Alps snowfall
-  tables have never had an ECMWF row. A fix to look into: grade ECMWF precipitation, or check
+  `snowfall_previous_dayN` returns nulls in every receipt, so every ECMWF snowfall row in the daily
+  run's LATEST.md has n = 0. A fix to look into: grade ECMWF precipitation, or check
   whether a different ECMWF model id carries snowfall.
 - **The reanalysis used as daily truth disagrees with the stations.** Nov 24–29, archive vs
   station (approximate, since the archive uses local days):
