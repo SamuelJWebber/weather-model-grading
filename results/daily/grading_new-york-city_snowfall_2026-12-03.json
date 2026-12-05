@@ -7,8 +7,8 @@
   "daily_variable": "snowfall_sum",
   "forecast_source": "open-meteo previous-runs API (archived model runs)",
   "input_receipt": {
-    "path": "raw/daily-inputs/56e0296852f91f9ce2546b49a63e01eb93a74082653a59a6abb47f109f9acbdc.json.gz",
-    "sha256": "56e0296852f91f9ce2546b49a63e01eb93a74082653a59a6abb47f109f9acbdc"
+    "path": "raw/daily-inputs/ba5743a27ea48a9d71c05e64358c8134c0147f0a88ffc0384c2df3be7c17507d.json.gz",
+    "sha256": "ba5743a27ea48a9d71c05e64358c8134c0147f0a88ffc0384c2df3be7c17507d"
   },
   "location": {
     "label": "New York City",

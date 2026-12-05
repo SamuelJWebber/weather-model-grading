@@ -7,8 +7,8 @@
   "daily_variable": "snowfall_sum",
   "forecast_source": "open-meteo previous-runs API (archived model runs)",
   "input_receipt": {
-    "path": "raw/daily-inputs/273a4a20ab58d9f77c4980618457b9cc1e9307f13f9b62a552f298cd0fd00891.json.gz",
-    "sha256": "273a4a20ab58d9f77c4980618457b9cc1e9307f13f9b62a552f298cd0fd00891"
+    "path": "raw/daily-inputs/1e63396cdd82319c4628a7ce49b60737119288fc6e46b41d7448dcc5c7000481.json.gz",
+    "sha256": "1e63396cdd82319c4628a7ce49b60737119288fc6e46b41d7448dcc5c7000481"
   },
   "location": {
     "label": "Vail, CO (Epic)",

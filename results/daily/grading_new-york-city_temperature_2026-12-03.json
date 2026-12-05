@@ -7,8 +7,8 @@
   "daily_variable": "temperature_2m_max",
   "forecast_source": "open-meteo previous-runs API (archived model runs)",
   "input_receipt": {
-    "path": "raw/daily-inputs/2099dab3e70e3fea288596baaf62ddfffc9f514fa7b632eefc56e96a57205331.json.gz",
-    "sha256": "2099dab3e70e3fea288596baaf62ddfffc9f514fa7b632eefc56e96a57205331"
+    "path": "raw/daily-inputs/43ce8f988081b34e6854246aac6f09b4b5e592a97b0c3bf35e5fa4fd9b184767.json.gz",
+    "sha256": "43ce8f988081b34e6854246aac6f09b4b5e592a97b0c3bf35e5fa4fd9b184767"
   },
   "location": {
     "label": "New York City",

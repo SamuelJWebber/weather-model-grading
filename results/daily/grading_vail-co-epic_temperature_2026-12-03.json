@@ -7,8 +7,8 @@
   "daily_variable": "temperature_2m_max",
   "forecast_source": "open-meteo previous-runs API (archived model runs)",
   "input_receipt": {
-    "path": "raw/daily-inputs/54374389c2fe84e956662d1ff06d2697cccced5839573b477df3c641efa7a7ca.json.gz",
-    "sha256": "54374389c2fe84e956662d1ff06d2697cccced5839573b477df3c641efa7a7ca"
+    "path": "raw/daily-inputs/3e859055788625167f5808a09b462c613d1e0f2b7efddece8c5aded44c86f851.json.gz",
+    "sha256": "3e859055788625167f5808a09b462c613d1e0f2b7efddece8c5aded44c86f851"
   },
   "location": {
     "label": "Vail, CO (Epic)",
