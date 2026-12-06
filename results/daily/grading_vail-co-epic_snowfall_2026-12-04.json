@@ -1,0 +1,228 @@
+{
+  "actual_source": "open-meteo archive (ERA5/best_match analysis)",
+  "actual_window": [
+    "2026-11-22",
+    "2026-12-04"
+  ],
+  "daily_variable": "snowfall_sum",
+  "forecast_source": "open-meteo previous-runs API (archived model runs)",
+  "input_receipt": {
+    "path": "raw/daily-inputs/722fdaf8718d09078282009f4e8ff754f678dd7822f3f67a0bb00f3e4cb781ae.json.gz",
+    "sha256": "722fdaf8718d09078282009f4e8ff754f678dd7822f3f67a0bb00f3e4cb781ae"
+  },
+  "location": {
+    "label": "Vail, CO (Epic)",
+    "lat": 39.64,
+    "lon": -106.37,
+    "timezone": "America/Denver"
+  },
+  "past_days": 7,
+  "reduce": "sum",
+  "rows": [
+    {
+      "bias": null,
+      "forecast_n": 0,
+      "lead_days": 1,
+      "mae": null,
+      "model": "ecmwf_ifs025",
+      "n": 0,
+      "paired_dates": [],
+      "persistence_mae": null,
+      "rmse": null
+    },
+    {
+      "bias": null,
+      "forecast_n": 0,
+      "lead_days": 3,
+      "mae": null,
+      "model": "ecmwf_ifs025",
+      "n": 0,
+      "paired_dates": [],
+      "persistence_mae": null,
+      "rmse": null
+    },
+    {
+      "bias": null,
+      "forecast_n": 0,
+      "lead_days": 5,
+      "mae": null,
+      "model": "ecmwf_ifs025",
+      "n": 0,
+      "paired_dates": [],
+      "persistence_mae": null,
+      "rmse": null
+    },
+    {
+      "bias": 0.17,
+      "forecast_n": 7,
+      "lead_days": 1,
+      "mae": 0.87,
+      "model": "gfs_seamless",
+      "n": 7,
+      "paired_dates": [
+        "2026-11-28",
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
+      "persistence_mae": 1.0,
+      "rmse": 1.587
+    },
+    {
+      "bias": 0.1,
+      "forecast_n": 7,
+      "lead_days": 3,
+      "mae": 0.36,
+      "model": "gfs_seamless",
+      "n": 7,
+      "paired_dates": [
+        "2026-11-28",
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
+      "persistence_mae": 0.98,
+      "rmse": 0.658
+    },
+    {
+      "bias": -0.46,
+      "forecast_n": 7,
+      "lead_days": 5,
+      "mae": 0.54,
+      "model": "gfs_seamless",
+      "n": 7,
+      "paired_dates": [
+        "2026-11-28",
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
+      "persistence_mae": 1.0,
+      "rmse": 1.275
+    },
+    {
+      "bias": -0.02,
+      "forecast_n": 7,
+      "lead_days": 1,
+      "mae": 0.18,
+      "model": "icon_seamless",
+      "n": 7,
+      "paired_dates": [
+        "2026-11-28",
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
+      "persistence_mae": 1.0,
+      "rmse": 0.275
+    },
+    {
+      "bias": -0.05,
+      "forecast_n": 7,
+      "lead_days": 3,
+      "mae": 0.51,
+      "model": "icon_seamless",
+      "n": 7,
+      "paired_dates": [
+        "2026-11-28",
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
+      "persistence_mae": 0.98,
+      "rmse": 0.762
+    },
+    {
+      "bias": 0.7,
+      "forecast_n": 7,
+      "lead_days": 5,
+      "mae": 0.78,
+      "model": "icon_seamless",
+      "n": 7,
+      "paired_dates": [
+        "2026-11-28",
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
+      "persistence_mae": 1.0,
+      "rmse": 1.907
+    },
+    {
+      "bias": 0.77,
+      "forecast_n": 7,
+      "lead_days": 1,
+      "mae": 0.85,
+      "model": "ukmo_seamless",
+      "n": 7,
+      "paired_dates": [
+        "2026-11-28",
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
+      "persistence_mae": 1.0,
+      "rmse": 1.518
+    },
+    {
+      "bias": 0.41,
+      "forecast_n": 7,
+      "lead_days": 3,
+      "mae": 0.63,
+      "model": "ukmo_seamless",
+      "n": 7,
+      "paired_dates": [
+        "2026-11-28",
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
+      "persistence_mae": 0.98,
+      "rmse": 1.169
+    },
+    {
+      "bias": 0.86,
+      "forecast_n": 7,
+      "lead_days": 5,
+      "mae": 0.94,
+      "model": "ukmo_seamless",
+      "n": 7,
+      "paired_dates": [
+        "2026-11-28",
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04"
+      ],
+      "persistence_mae": 1.0,
+      "rmse": 1.847
+    }
+  ],
+  "variable": "snowfall"
+}
