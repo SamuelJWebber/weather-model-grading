@@ -527,9 +527,11 @@ Details, the measurement contract and every failed request: `docs/alps-station-t
     PYTHONPATH=. python -m pytest tests/   # offline
 
 - The daily Open-Meteo run is the one scheduled exception: `scripts/daily_grade.py`, run by
-  `.github/workflows/daily-grade.yml` (13:23 UTC, retry 19:23) for NYC, Vail, Zermatt, Andermatt
+  `.github/workflows/daily-grade.yml` (slots 13:23 and 19:23 UTC) for NYC, Vail, Zermatt, Andermatt
   and St. Anton, daily high and snowfall, 7-day windows. Results go to `results/daily/`
-  (`LATEST.md`, `runs.jsonl`, input receipts).
+  (`LATEST.md`, `runs.jsonl`, input receipts). GitHub starts these runs hours late, so each run
+  grades only the pairs whose newest complete local day is not yet graded (`--skip-done`), and
+  its `runs.jsonl` line records the slot it served, the delay, and each pair's window.
 - The NRCS (SNOTEL), IEM and Single Runs routes stay manual.
 - Tests never touch the network.
 

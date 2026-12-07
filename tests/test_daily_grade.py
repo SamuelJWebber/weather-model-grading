@@ -41,7 +41,7 @@ def test_ok_run_writes_receipts_log_latest_and_subject(tmp_path, monkeypatch):
     out = tmp_path / "daily"
     assert daily.main(["--output-dir", str(out), "--subject-file", str(subject)]) == 0
     assert subject.read_text().startswith("grade: ")
-    assert subject.read_text().strip().endswith("(10 of 10 ok)")
+    assert subject.read_text().splitlines()[0].endswith("(10 of 10 ok)")
     lines = (out / "runs.jsonl").read_text().splitlines()
     assert len(lines) == 1
     run = json.loads(lines[0])
@@ -85,7 +85,7 @@ def test_http_429_stops_the_run_and_exits_1(tmp_path, monkeypatch):
     run = json.loads((out / "runs.jsonl").read_text())
     assert run["pairs"]["nyc:temperature_2m"]["error"] == "HTTP 429"
     assert all(not p["ok"] for p in run["pairs"].values())
-    assert subject.read_text().strip().endswith("(0 of 10 ok)")
+    assert subject.read_text().splitlines()[0].endswith("(0 of 10 ok)")
     assert (out / "LATEST.md").is_file()
 
 
@@ -149,3 +149,71 @@ def test_two_timeouts_in_a_row_still_fail_the_pair_and_exit_1(tmp_path, monkeypa
     assert daily.main(["--output-dir", str(out), "--only", "nyc:temperature_2m"]) == 1
     assert len(calls) == 2
     assert not json.loads((out / "runs.jsonl").read_text())["pairs"]["nyc:temperature_2m"]["ok"]
+
+
+def frozen_clock(monkeypatch, iso):
+    from datetime import datetime as real_datetime
+
+    class Frozen(real_datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return real_datetime.fromisoformat(iso).astimezone(tz)
+    monkeypatch.setattr(daily, "datetime", Frozen)
+
+
+def test_skip_done_keys_on_what_was_covered_not_on_the_utc_date(tmp_path, monkeypatch):
+    monkeypatch.setattr(grading, "fetch_json", mock_provider)
+    out = tmp_path / "daily"
+    # 01:00 UTC: New York and Vail are still on Nov 21 (yesterday Nov 20); the Alps on Nov 22
+    frozen_clock(monkeypatch, "2026-11-22T01:00:00+00:00")
+    assert daily.main(["--output-dir", str(out), "--skip-done"]) == 0
+    first = json.loads((out / "runs.jsonl").read_text().splitlines()[0])
+    assert first["pairs"]["nyc:snowfall"]["end"] == "2026-11-20"
+    assert first["pairs"]["zermatt:snowfall"]["end"] == "2026-11-21"
+    receipts = len(list((out / "raw" / "daily-inputs").glob("*.json.gz")))
+
+    # a second slot an hour later finds nothing new: no log line, no receipt, no subject
+    frozen_clock(monkeypatch, "2026-11-22T02:00:00+00:00")
+    subject = tmp_path / "subject.txt"
+    assert daily.main(["--output-dir", str(out), "--skip-done", "--subject-file", str(subject)]) == 0
+    assert len((out / "runs.jsonl").read_text().splitlines()) == 1
+    assert len(list((out / "raw" / "daily-inputs").glob("*.json.gz"))) == receipts
+    assert not subject.exists()
+
+    # 21:00 UTC the same day: only New York and Vail have a new complete day
+    frozen_clock(monkeypatch, "2026-11-22T21:00:00+00:00")
+    assert daily.main(["--output-dir", str(out), "--skip-done", "--subject-file", str(subject)]) == 0
+    third = json.loads((out / "runs.jsonl").read_text().splitlines()[1])
+    assert sorted(third["pairs"]) == ["nyc:snowfall", "nyc:temperature_2m", "vail:snowfall", "vail:temperature_2m"]
+    assert subject.read_text().splitlines()[0] == "grade: 2026-11-22 (4 of 4 ok)"
+    latest = (out / "LATEST.md").read_text()
+    assert latest.count("## ") == 10, "LATEST.md keeps every pair, carrying the ones graded earlier"
+    assert "Graded by an earlier run" in latest
+
+
+def test_receipt_records_the_slot_and_how_late_the_run_started(tmp_path, monkeypatch):
+    monkeypatch.setattr(grading, "fetch_json", mock_provider)
+    monkeypatch.setenv("GRADE_EVENT", "schedule")
+    monkeypatch.setenv("GRADE_SCHEDULE", "23 13 * * *")
+    frozen_clock(monkeypatch, "2026-12-04T21:31:54+00:00")
+    out = tmp_path / "daily"
+    subject = tmp_path / "subject.txt"
+    assert daily.main(["--output-dir", str(out), "--only", "nyc:temperature_2m",
+                       "--subject-file", str(subject)]) == 0
+    run = json.loads((out / "runs.jsonl").read_text())
+    assert run["trigger"] == "schedule"
+    assert run["scheduled_utc"] == "2026-12-04T13:23:00+00:00"
+    assert run["delay_minutes"] == 488 and run["late"] is True
+    assert "8.1 h after its 13:23 UTC slot (late)" in (out / "LATEST.md").read_text()
+    body = subject.read_text().splitlines()
+    assert body[0] == "grade: 2026-12-04 (1 of 1 ok)" and body[1] == ""
+    assert "(late)" in body[2] and body[3].startswith("nyc:temperature_2m: ")
+
+
+def test_slot_of_takes_the_latest_firing_at_or_before_the_start():
+    from datetime import datetime as dt
+    s = daily.slot_of(dt.fromisoformat("2026-12-05T01:56:20+00:00"), "23 19 * * *")
+    assert s["scheduled_utc"] == "2026-12-04T19:23:00+00:00" and s["delay_minutes"] == 393
+    s = daily.slot_of(dt.fromisoformat("2026-12-03T13:40:00+00:00"), "23 13 * * *")
+    assert s["delay_minutes"] == 17 and s["late"] is False
+    assert daily.slot_of(dt.fromisoformat("2026-12-03T13:40:00+00:00"), None) == {}

@@ -3,7 +3,7 @@ name: daily-grade
 on:
   schedule:
     - cron: "23 13 * * *"
-    - cron: "23 19 * * *"   # retry slot; skipped if the 13:23 run already committed
+    - cron: "23 19 * * *"   # second slot; grades only what the first left undone (--skip-done)
   workflow_dispatch:
 
 permissions:
@@ -26,21 +26,17 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Tests (offline)
         run: PYTHONPATH=. python -m pytest tests/ -q
-      - name: Already graded today?
-        id: done
-        run: |
-          today=$(date -u +%F)
-          if git log --since="${today}T00:00:00Z" --author="weather-grade-bot" --format=%s \
-              | grep -E "^grade: ${today} \(([0-9]+) of \1 ok\)$"; then
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
-          fi
+      # GitHub starts these runs hours late (2026-12-01 to 12-07: 2 to 16 h) and skips some
+      # slots. --skip-done keys on what each pair covers, not on the run's UTC date, so a late
+      # run grades what is newly complete and nothing twice. The receipt (runs.jsonl, the commit
+      # body, LATEST.md) records the slot it served and how late it started.
       - name: Grade
-        if: steps.done.outputs.skip != 'true'
+        env:
+          GRADE_EVENT: ${{ github.event_name }}
+          GRADE_SCHEDULE: ${{ github.event.schedule }}
         run: |
           set +e
-          PYTHONPATH=. python scripts/daily_grade.py --subject-file "$RUNNER_TEMP/subject.txt"
+          PYTHONPATH=. python scripts/daily_grade.py --skip-done --subject-file "$RUNNER_TEMP/subject.txt"
           code=$?
           git add results/daily
           if ! git diff --cached --quiet; then
