@@ -7,8 +7,8 @@
   "daily_variable": "snowfall_sum",
   "forecast_source": "open-meteo previous-runs API (archived model runs)",
   "input_receipt": {
-    "path": "raw/daily-inputs/6939f1f3fb2b0cc0893e9d1ac6a4f9fd95439be916002f811fd9dbde37c279e3.json.gz",
-    "sha256": "6939f1f3fb2b0cc0893e9d1ac6a4f9fd95439be916002f811fd9dbde37c279e3"
+    "path": "raw/daily-inputs/799010eeb0453c221b2a6ac7d00d4810e7d4ad2a560f81c1e742f8629233b9ab.json.gz",
+    "sha256": "799010eeb0453c221b2a6ac7d00d4810e7d4ad2a560f81c1e742f8629233b9ab"
   },
   "location": {
     "label": "Andermatt, CH",

@@ -7,8 +7,8 @@
   "daily_variable": "snowfall_sum",
   "forecast_source": "open-meteo previous-runs API (archived model runs)",
   "input_receipt": {
-    "path": "raw/daily-inputs/95e9c241a986979f1464bde9839bc789d0715a45ee4bbb16edb5ef9133aae2a6.json.gz",
-    "sha256": "95e9c241a986979f1464bde9839bc789d0715a45ee4bbb16edb5ef9133aae2a6"
+    "path": "raw/daily-inputs/2d0543b373d43f008ea51b691a2aa20b480f87de46e428d18a431a6e4ab615b5.json.gz",
+    "sha256": "2d0543b373d43f008ea51b691a2aa20b480f87de46e428d18a431a6e4ab615b5"
   },
   "location": {
     "label": "St. Anton am Arlberg, AT",

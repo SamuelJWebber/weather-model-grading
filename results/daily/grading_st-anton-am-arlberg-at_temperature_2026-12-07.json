@@ -7,8 +7,8 @@
   "daily_variable": "temperature_2m_max",
   "forecast_source": "open-meteo previous-runs API (archived model runs)",
   "input_receipt": {
-    "path": "raw/daily-inputs/f02e2bda6858ba2e5b5a28ac3009bb00c3104e01c1ad5705f19a80c83145914c.json.gz",
-    "sha256": "f02e2bda6858ba2e5b5a28ac3009bb00c3104e01c1ad5705f19a80c83145914c"
+    "path": "raw/daily-inputs/333b9c4edbeaf930c6fdbb1265817be625255ea0281c0f9adb0ec764bd07847f.json.gz",
+    "sha256": "333b9c4edbeaf930c6fdbb1265817be625255ea0281c0f9adb0ec764bd07847f"
   },
   "location": {
     "label": "St. Anton am Arlberg, AT",

@@ -7,8 +7,8 @@
   "daily_variable": "temperature_2m_max",
   "forecast_source": "open-meteo previous-runs API (archived model runs)",
   "input_receipt": {
-    "path": "raw/daily-inputs/3312879d6b9d06ab6197384dd75fc7d98da8204ef512ef7309aea45b56e33582.json.gz",
-    "sha256": "3312879d6b9d06ab6197384dd75fc7d98da8204ef512ef7309aea45b56e33582"
+    "path": "raw/daily-inputs/c114292ea1ba056107435a418f14c643326430d4c19d33b1d6de251c47943b77.json.gz",
+    "sha256": "c114292ea1ba056107435a418f14c643326430d4c19d33b1d6de251c47943b77"
   },
   "location": {
     "label": "Andermatt, CH",

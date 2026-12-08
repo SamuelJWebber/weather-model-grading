@@ -1,31 +1,32 @@
 # Latest daily grading run
 
-Run finished 2026-12-08 03:21 UTC. Window: the last 7 days, scored on paired dates.
+Started 2026-12-08 06:29 UTC (schedule), 11.1 h after its 19:23 UTC slot (late).
+Run finished 2026-12-08 06:54 UTC. Window: the last 7 days, scored on paired dates.
 Source of actuals: Open-Meteo archive, a reanalysis; the newest days can be short-range forecast fill.
 Forecasts: Open-Meteo Previous Runs API. Data: Open-Meteo, CC BY 4.0.
 
 ## New York City: temperature_2m
 
-Actuals window: 2026-11-24 to 2026-12-06.
+Actuals window: 2026-11-25 to 2026-12-07.
 
 | model | lead | n | MAE | persistence MAE |
 |---|---|---|---|---|
-| ecmwf_ifs025 | 1 | 7 | 1.529 | 6.214 |
-| ecmwf_ifs025 | 3 | 7 | 1.929 | 6.429 |
-| ecmwf_ifs025 | 5 | 7 | 4.057 | 6.2 |
-| gfs_seamless | 1 | 7 | 2.086 | 6.214 |
-| gfs_seamless | 3 | 7 | 2.271 | 6.429 |
-| gfs_seamless | 5 | 7 | 3.6 | 6.2 |
-| icon_seamless | 1 | 7 | 1.0 | 6.214 |
-| icon_seamless | 3 | 7 | 1.186 | 6.429 |
-| icon_seamless | 5 | 7 | 3.786 | 6.2 |
-| ukmo_seamless | 1 | 7 | 2.314 | 6.214 |
-| ukmo_seamless | 3 | 7 | 3.357 | 6.429 |
-| ukmo_seamless | 5 | 7 | 3.343 | 6.2 |
+| ecmwf_ifs025 | 1 | 7 | 1.729 | 7.343 |
+| ecmwf_ifs025 | 3 | 7 | 2.457 | 7.343 |
+| ecmwf_ifs025 | 5 | 7 | 4.4 | 6.557 |
+| gfs_seamless | 1 | 7 | 2.2 | 7.343 |
+| gfs_seamless | 3 | 7 | 2.671 | 7.343 |
+| gfs_seamless | 5 | 7 | 3.243 | 6.557 |
+| icon_seamless | 1 | 7 | 0.986 | 7.343 |
+| icon_seamless | 3 | 7 | 1.043 | 7.343 |
+| icon_seamless | 5 | 7 | 4.386 | 6.557 |
+| ukmo_seamless | 1 | 7 | 2.343 | 7.343 |
+| ukmo_seamless | 3 | 7 | 3.457 | 7.343 |
+| ukmo_seamless | 5 | 7 | 4.4 | 6.557 |
 
 ## New York City: snowfall
 
-Actuals window: 2026-11-24 to 2026-12-06.
+Actuals window: 2026-11-25 to 2026-12-07.
 
 Note: no snow in the window; the scores carry no information.
 

@@ -7,8 +7,8 @@
   "daily_variable": "snowfall_sum",
   "forecast_source": "open-meteo previous-runs API (archived model runs)",
   "input_receipt": {
-    "path": "raw/daily-inputs/765c726cc9ee9ce1f7218801dd8caba10d6cadc8070c80a79519e15a3f295ef6.json.gz",
-    "sha256": "765c726cc9ee9ce1f7218801dd8caba10d6cadc8070c80a79519e15a3f295ef6"
+    "path": "raw/daily-inputs/df6ddabd149955610a9feed73132d7846c92d961b130aed8fbf0eed6c9ab13ff.json.gz",
+    "sha256": "df6ddabd149955610a9feed73132d7846c92d961b130aed8fbf0eed6c9ab13ff"
   },
   "location": {
     "label": "Zermatt, CH",

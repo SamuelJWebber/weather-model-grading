@@ -7,8 +7,8 @@
   "daily_variable": "temperature_2m_max",
   "forecast_source": "open-meteo previous-runs API (archived model runs)",
   "input_receipt": {
-    "path": "raw/daily-inputs/7629c67e4d4a5c3867c45f5e8cc15f4da83c1c8c819c7d26d868c3735cbad0ee.json.gz",
-    "sha256": "7629c67e4d4a5c3867c45f5e8cc15f4da83c1c8c819c7d26d868c3735cbad0ee"
+    "path": "raw/daily-inputs/49ad2d5aef34a01e8b2b9a9656536088c21d711b44d1b38e101bd6966b8b7914.json.gz",
+    "sha256": "49ad2d5aef34a01e8b2b9a9656536088c21d711b44d1b38e101bd6966b8b7914"
   },
   "location": {
     "label": "Zermatt, CH",
