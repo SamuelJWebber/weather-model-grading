@@ -415,15 +415,123 @@ skill yet; the pipeline is what was built today, and the numbers will get
 meaningful as winter accumulates events. Grid-cell archive analysis is not a
 mountain snow stake either.
 
+## Alps station truth (added 2026-12-01, wxgrade/alps.py)
+
+Retrospective, 2026-11-23 to 2026-11-30, replayed offline from saved inputs
+(`results/raw/alps/receipt_*.json`; `python -m wxgrade.alps --replay <receipt>`).
+Details, the measurement contract and every failed request: `docs/alps-station-truth.md`.
+
+- **Stations.** Zermatt: MeteoSwiss ZER (1638 m), 1.05 km from the forecast point.
+  Andermatt: MeteoSwiss ANT (1435 m), 0.73 km. St. Anton: GeoSphere Austria 119 (1304 m),
+  0.30 km. Open-Meteo's DEM gives 1686, 1432 and 1309 m at the stations, and the forecast
+  responses give 1608, 1438 and 1286 m.
+- **Truth.** Zermatt and Andermatt use manual new snow (`hns000d0`, cm, 06 to 06 UTC). St. Anton
+  has no new-snow measurement after 2026-11-19, so it uses a **proxy**: the 24 h rise of
+  automatic 06 UTC snow depth. That is a lower bound. At Andermatt the same proxy found 20 cm
+  where the observer measured 33 cm. Daily highs: MeteoSwiss `tre200dx` (00 to 24 UTC) and
+  GeoSphere `tlmax` (18 to 18 UTC).
+- **Alignment.** Forecasts are summed or maxed over each station's own UTC window, not over
+  local calendar days.
+- **Forecasts** come from the daily run's saved Open-Meteo receipts (forecast points within
+  1.1 km). Hours at or after a receipt's fetch time are dropped, because the API fills them
+  provisionally. ECMWF IFS has no snowfall in the Previous Runs API (all null), so it is
+  absent from the snowfall table.
+- **Result.** In the one real event, Andermatt's 16 cm on Nov 25–26, every model's forecast
+  total was 1.2 to 6.3 cm at every lead. ICON lead 1 came closest. At Zermatt (1 cm observed)
+  the scores carry no information. On highs at St. Anton, every model ran warm (bias
+  +1.0 to +3.2 °C), as expected for a valley station on cold nights. With n = 6 to 8 days, the
+  90% intervals of different models overlap almost everywhere. This window ranks no model,
+  and it says nothing about storm skill.
+- **The reanalysis is not station truth here.** Over Nov 24–29, the Open-Meteo archive that
+  `results/daily/LATEST.md` scores against gave 8.8 cm at Zermatt (station 1 cm), 6.6 cm at
+  Andermatt (station 16 cm) and 14.4 cm at St. Anton (proxy 9 cm). It uses local days, so
+  the comparison is approximate.
+- Credit: Source: MeteoSwiss (CC BY 4.0); GeoSphere Austria (CC BY 4.0); Open-Meteo (CC BY 4.0).
+
+**Snowfall (cm), station window, n paired days, MAE [90% bootstrap], bias, persistence MAE, forecast/observed total**
+
+| Site | Model | Lead | n | MAE [90%] | Bias | Persist. MAE | Total f/o |
+|---|---|---|---|---|---|---|---|
+| zermatt | gfs_seamless | 1 | 6 | 0.06 [0.00, 0.13] | +0.06 | 0.33 | 1.3/1.0 |
+| zermatt | gfs_seamless | 3 | 6 | 0.47 [0.00, 0.94] | +0.14 | 0.33 | 1.8/1.0 |
+| zermatt | gfs_seamless | 5 | 6 | 0.28 [0.00, 0.67] | +0.28 | 2.67 | 2.7/1.0 |
+| zermatt | icon_seamless | 1 | 6 | 0.96 [0.17, 2.00] | +0.63 | 0.33 | 4.8/1.0 |
+| zermatt | icon_seamless | 3 | 6 | 1.26 [0.00, 3.12] | +1.26 | 0.33 | 8.5/1.0 |
+| zermatt | icon_seamless | 5 | 6 | 0.90 [0.00, 2.21] | +0.57 | 2.67 | 4.4/1.0 |
+| zermatt | ukmo_seamless | 1 | 6 | 0.17 [0.00, 0.50] | -0.17 | 0.33 | 0.0/1.0 |
+| zermatt | ukmo_seamless | 3 | 6 | 0.56 [0.00, 1.19] | +0.23 | 0.33 | 2.4/1.0 |
+| zermatt | ukmo_seamless | 5 | 6 | 0.29 [0.07, 0.55] | +0.17 | 2.67 | 2.0/1.0 |
+| andermatt | gfs_seamless | 1 | 6 | 2.48 [0.05, 6.51] | -2.43 | 7.50 | 1.4/16.0 |
+| andermatt | gfs_seamless | 3 | 6 | 2.42 [0.00, 6.96] | -2.42 | 5.17 | 1.5/16.0 |
+| andermatt | gfs_seamless | 5 | 6 | 2.55 [0.14, 6.89] | -2.41 | 10.33 | 1.5/16.0 |
+| andermatt | icon_seamless | 1 | 6 | 1.78 [0.16, 4.51] | -1.62 | 7.50 | 6.3/16.0 |
+| andermatt | icon_seamless | 3 | 6 | 2.75 [0.29, 6.99] | -2.33 | 5.17 | 2.0/16.0 |
+| andermatt | icon_seamless | 5 | 6 | 2.36 [0.00, 6.26] | -1.81 | 10.33 | 5.1/16.0 |
+| andermatt | ukmo_seamless | 1 | 6 | 2.52 [0.05, 6.75] | -2.47 | 7.50 | 1.2/16.0 |
+| andermatt | ukmo_seamless | 3 | 6 | 2.48 [0.14, 6.81] | -2.13 | 5.17 | 3.2/16.0 |
+| andermatt | ukmo_seamless | 5 | 6 | 2.46 [0.17, 6.69] | -1.96 | 10.33 | 4.3/16.0 |
+| st_anton | gfs_seamless | 1 | 6 | 1.01 [0.00, 2.89] | -0.92 | 3.00 | 3.5/9.0 |
+| st_anton | gfs_seamless | 3 | 6 | 1.65 [0.00, 4.46] | -1.32 | 3.33 | 1.1/9.0 |
+| st_anton | gfs_seamless | 5 | 6 | 1.37 [0.00, 3.66] | -1.07 | 1.83 | 2.6/9.0 |
+| st_anton | icon_seamless | 1 | 6 | 0.79 [0.05, 1.65] | -0.30 | 3.00 | 7.2/9.0 |
+| st_anton | icon_seamless | 3 | 6 | 1.20 [0.00, 3.59] | -1.20 | 3.33 | 1.8/9.0 |
+| st_anton | icon_seamless | 5 | 6 | 1.87 [0.00, 4.50] | -1.13 | 1.83 | 2.2/9.0 |
+| st_anton | ukmo_seamless | 1 | 6 | 1.28 [0.02, 3.27] | -0.91 | 3.00 | 3.6/9.0 |
+| st_anton | ukmo_seamless | 3 | 6 | 1.92 [0.00, 3.84] | +0.04 | 3.33 | 9.2/9.0 |
+| st_anton | ukmo_seamless | 5 | 6 | 1.78 [0.14, 4.50] | -1.22 | 1.83 | 1.7/9.0 |
+
+**Daily high (°C), station window, n paired days, MAE [90% bootstrap], bias, persistence MAE**
+
+| Site | Model | Lead | n | MAE [90%] | Bias | Persist. MAE |
+|---|---|---|---|---|---|---|
+| zermatt | ecmwf_ifs025 | 1 | 8 | 1.58 [1.05, 2.11] | -1.51 | 1.48 |
+| zermatt | ecmwf_ifs025 | 3 | 8 | 2.12 [1.32, 2.96] | -1.97 | 2.45 |
+| zermatt | ecmwf_ifs025 | 5 | 8 | 3.34 [2.40, 4.13] | -3.34 | 2.16 |
+| zermatt | gfs_seamless | 1 | 8 | 1.07 [0.68, 1.48] | +0.94 | 1.48 |
+| zermatt | gfs_seamless | 3 | 8 | 0.80 [0.48, 1.13] | +0.00 | 2.45 |
+| zermatt | gfs_seamless | 5 | 8 | 1.25 [0.66, 1.91] | +0.03 | 2.16 |
+| zermatt | icon_seamless | 1 | 8 | 1.49 [0.87, 2.10] | -0.55 | 1.48 |
+| zermatt | icon_seamless | 3 | 8 | 3.15 [2.61, 3.73] | -3.15 | 2.45 |
+| zermatt | icon_seamless | 5 | 8 | 0.96 [0.79, 1.15] | +0.09 | 2.16 |
+| zermatt | ukmo_seamless | 1 | 8 | 1.89 [1.42, 2.43] | +1.75 | 1.48 |
+| zermatt | ukmo_seamless | 3 | 8 | 0.63 [0.42, 0.85] | +0.20 | 2.45 |
+| zermatt | ukmo_seamless | 5 | 8 | 1.61 [0.81, 2.54] | +0.62 | 2.16 |
+| andermatt | ecmwf_ifs025 | 1 | 8 | 2.38 [1.30, 3.69] | +0.88 | 3.80 |
+| andermatt | ecmwf_ifs025 | 3 | 8 | 2.13 [0.91, 3.49] | +0.39 | 4.54 |
+| andermatt | ecmwf_ifs025 | 5 | 8 | 2.41 [1.11, 3.86] | -0.02 | 3.56 |
+| andermatt | gfs_seamless | 1 | 8 | 2.75 [1.16, 4.54] | +2.11 | 3.80 |
+| andermatt | gfs_seamless | 3 | 8 | 2.23 [0.89, 3.69] | +1.63 | 4.54 |
+| andermatt | gfs_seamless | 5 | 8 | 2.30 [0.96, 4.03] | +1.69 | 3.56 |
+| andermatt | icon_seamless | 1 | 8 | 1.78 [1.22, 2.54] | +0.15 | 3.80 |
+| andermatt | icon_seamless | 3 | 8 | 2.22 [1.59, 2.88] | +0.08 | 4.54 |
+| andermatt | icon_seamless | 5 | 8 | 2.38 [1.19, 3.96] | +1.27 | 3.56 |
+| andermatt | ukmo_seamless | 1 | 8 | 2.54 [1.57, 3.68] | +1.62 | 3.80 |
+| andermatt | ukmo_seamless | 3 | 8 | 2.49 [1.43, 3.58] | +0.94 | 4.54 |
+| andermatt | ukmo_seamless | 5 | 8 | 2.69 [0.99, 4.71] | +1.51 | 3.56 |
+| st_anton | ecmwf_ifs025 | 1 | 7 | 2.65 [1.43, 3.97] | +1.91 | 2.14 |
+| st_anton | ecmwf_ifs025 | 3 | 7 | 2.09 [0.53, 3.69] | +1.60 | 2.89 |
+| st_anton | ecmwf_ifs025 | 5 | 7 | 2.71 [1.37, 4.10] | +1.85 | 2.69 |
+| st_anton | gfs_seamless | 1 | 7 | 2.88 [1.39, 4.44] | +2.61 | 2.14 |
+| st_anton | gfs_seamless | 3 | 7 | 2.66 [1.30, 4.10] | +2.61 | 2.89 |
+| st_anton | gfs_seamless | 5 | 7 | 2.97 [1.74, 4.17] | +2.66 | 2.69 |
+| st_anton | icon_seamless | 1 | 7 | 2.07 [1.02, 3.21] | +2.07 | 2.14 |
+| st_anton | icon_seamless | 3 | 7 | 3.25 [1.98, 4.63] | +3.25 | 2.89 |
+| st_anton | icon_seamless | 5 | 7 | 2.96 [1.48, 4.41] | +2.95 | 2.69 |
+| st_anton | ukmo_seamless | 1 | 7 | 1.66 [0.81, 2.60] | +1.59 | 2.14 |
+| st_anton | ukmo_seamless | 3 | 7 | 2.08 [1.34, 2.77] | +1.05 | 2.89 |
+| st_anton | ukmo_seamless | 5 | 7 | 2.22 [1.09, 3.52] | +1.60 | 2.69 |
+
 ## Usage
 
     PYTHONPATH=. python -m wxgrade.grade --live --lat 40.71 --lon -74.01 --past-days 30
     PYTHONPATH=. python -m pytest tests/   # offline
 
 - The daily Open-Meteo run is the one scheduled exception: `scripts/daily_grade.py`, run by
-  `.github/workflows/daily-grade.yml` (13:23 UTC, retry 19:23) for NYC, Vail, Zermatt, Andermatt
+  `.github/workflows/daily-grade.yml` (slots 13:23 and 19:23 UTC) for NYC, Vail, Zermatt, Andermatt
   and St. Anton, daily high and snowfall, 7-day windows. Results go to `results/daily/`
-  (`LATEST.md`, `runs.jsonl`, input receipts).
+  (`LATEST.md`, `runs.jsonl`, input receipts). GitHub starts these runs hours late, so each run
+  grades only the pairs whose newest complete local day is not yet graded (`--skip-done`), and
+  its `runs.jsonl` line records the slot it served, the delay, and each pair's window.
 - The NRCS (SNOTEL), IEM and Single Runs routes stay manual.
 - Tests never touch the network.
 

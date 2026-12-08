@@ -1,0 +1,5 @@
+# Preserved artifacts and receipts are hashed byte for byte (README "Save and replay").
+# Never convert their line endings on checkout: with core.autocrlf=true (Windows) an
+# uncompressed receipt such as results/raw/alps/*.json gets CRLF and fails its sha256 check.
+results/** -text
+tests/fixtures/** -text

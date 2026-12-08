@@ -10,10 +10,11 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import os
 import re
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 
@@ -56,6 +57,51 @@ def resilient(fetch):
 
 
 NO_SNOW = "no snow in the window; the scores carry no information"
+# GitHub starts scheduled runs late (2 to 16 h, 2026-12-01 to 12-07) and skips some slots.
+# Each run's receipt says which slot it served and how late it started; past this it is "late".
+LATE_AFTER_MINUTES = 60
+
+
+def slot_of(started: datetime, cron: str | None) -> dict:
+    """The most recent firing of a daily cron ("M H * * *") at or before `started`.
+
+    A run more than a day late is attributed to the latest slot, so the delay is a lower bound.
+    """
+    if not cron:
+        return {}
+    fields = cron.split()
+    if len(fields) != 5 or fields[2:] != ["*", "*", "*"]:
+        return {"scheduled_cron": cron}
+    due = started.replace(hour=int(fields[1]), minute=int(fields[0]), second=0, microsecond=0)
+    if due > started:
+        due -= timedelta(days=1)
+    delay = int((started - due).total_seconds() // 60)
+    return {"scheduled_cron": cron, "scheduled_utc": due.isoformat(), "delay_minutes": delay,
+            "late": delay > LATE_AFTER_MINUTES}
+
+
+def current_end(location: str, now: datetime) -> str:
+    """The newest complete local day for a location: what a run at `now` grades."""
+    return grading.local_yesterday(grading.LOCATIONS[location]["tz"], now).isoformat()
+
+
+def already_graded(out_dir: Path, now: datetime) -> set[str]:
+    """Pairs whose newest complete local day was already graded ok by an earlier run.
+
+    Keyed on what was covered, not on the run's UTC date: a late run grades what is new
+    and nothing twice (on 2026-12-04/05 two runs both graded NYC and Vail to 12-03).
+    """
+    log = out_dir / "runs.jsonl"
+    if not log.exists():
+        return set()
+    done = set()
+    for line in log.read_text().splitlines():
+        if not line.strip():
+            continue
+        for name, pair in json.loads(line).get("pairs", {}).items():
+            if pair.get("ok") and pair.get("end") == current_end(name.split(":")[0], now):
+                done.add(name)
+    return done
 
 
 def pair_name(location: str, variable: str) -> str:
@@ -68,26 +114,28 @@ def reduce_and_daily(variable: str) -> tuple[str, str]:
     return "max", f"{variable}_max"
 
 
-def summary_path(out_dir: Path, location: str, variable: str, label: str) -> Path:
+def summary_path(out_dir: Path, location: str, variable: str, label: str,
+                 now: datetime | None = None) -> Path:
     """Where run_live writes the summary (same naming as grade.run_live)."""
     tz = grading.LOCATIONS[location]["tz"]
-    end = grading.local_yesterday(tz)
+    end = grading.local_yesterday(tz, now)
     tag = variable.replace("_2m", "").replace("_", "-")
     slug = re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
     return out_dir / f"grading_{slug}_{tag}_{end.isoformat()}.json"
 
 
-def run_pair(location: str, variable: str, out_dir: Path) -> dict:
+def run_pair(location: str, variable: str, out_dir: Path, now: datetime | None = None) -> dict:
     loc = grading.LOCATIONS[location]
     reduce, daily_var = reduce_and_daily(variable)
     rows = grading.run_live(loc["lat"], loc["lon"], PAST_DAYS, out_dir, variable=variable,
                             reduce=reduce, daily_var=daily_var, timezone=loc["tz"],
-                            label=loc["label"])
-    summary_file = summary_path(out_dir, location, variable, loc["label"])
+                            label=loc["label"], now=now)
+    summary_file = summary_path(out_dir, location, variable, loc["label"], now)
     summary = json.loads(summary_file.read_text())
     receipt = summary["input_receipt"]["path"]
     ok = any((row["n"] or 0) >= 3 for row in rows)
-    result = {"ok": ok, "error": None if ok else "no row has n >= 3", "receipt": receipt}
+    result = {"ok": ok, "error": None if ok else "no row has n >= 3", "receipt": receipt,
+              "end": summary["actual_window"][1], "window": summary["actual_window"]}
     result["_summary"] = summary
     result["_summary_file"] = summary_file.name
     return result
@@ -108,11 +156,22 @@ def table(summary: dict) -> list[str]:
     return lines
 
 
-def write_latest(out_dir: Path, results: dict, finished: str) -> None:
+def timing_line(started: datetime, slot: dict, trigger: str) -> str:
+    line = f"Started {started.strftime('%Y-%m-%d %H:%M')} UTC ({trigger})"
+    if "delay_minutes" in slot:
+        due = slot["scheduled_utc"][11:16]
+        hours = slot["delay_minutes"] / 60
+        line += f", {hours:.1f} h after its {due} UTC slot" + (" (late)" if slot["late"] else "")
+    return line + "."
+
+
+def write_latest(out_dir: Path, results: dict, finished: str, timing: str = "") -> None:
     lines = ["# Latest daily grading run", "",
              f"Run finished {finished} UTC. Window: the last {PAST_DAYS} days, scored on paired dates.",
              f"Source of actuals: {SOURCE}.",
              "Forecasts: Open-Meteo Previous Runs API. Data: Open-Meteo, CC BY 4.0.", ""]
+    if timing:
+        lines[2:2] = [timing]
     for name, res in results.items():
         location, variable = name.split(":")
         label = grading.LOCATIONS[location]["label"]
@@ -122,7 +181,8 @@ def write_latest(out_dir: Path, results: dict, finished: str) -> None:
             lines += [f"No result this run: {res['error']}", ""]
             continue
         start, end = summary["actual_window"]
-        lines += [f"Actuals window: {start} to {end}.", ""]
+        lines += [f"Actuals window: {start} to {end}."
+                  + (" Graded by an earlier run; nothing newer was complete." if res.get("carried") else ""), ""]
         if variable == "snowfall":
             actuals = actuals_from_receipt(out_dir, summary)
             if actuals and all(v == 0 for v in actuals.values()):
@@ -138,6 +198,8 @@ def main(argv=None) -> int:
     parser.add_argument("--only", help="limit to pairs, e.g. nyc:temperature_2m (comma separated)")
     parser.add_argument("--subject-file", type=Path, help="write the commit subject here")
     parser.add_argument("--output-dir", default="results/daily")
+    parser.add_argument("--skip-done", action="store_true",
+                        help="grade only pairs whose newest complete local day is not yet graded ok")
     args = parser.parse_args(argv)
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -150,11 +212,29 @@ def main(argv=None) -> int:
             parser.error(f"unknown pair(s): {', '.join(unknown)}")
         pairs = [p for p in pairs if p in wanted]
 
+    started = datetime.now(timezone.utc)
+    trigger = os.environ.get("GRADE_EVENT") or "manual"
+    slot = slot_of(started, os.environ.get("GRADE_SCHEDULE")) if trigger == "schedule" else {}
+    timing = timing_line(started, slot, trigger)
+    carried: dict[str, dict] = {}
+    if args.skip_done:
+        done = already_graded(out_dir, started)
+        for name in [p for p in pairs if p in done]:
+            location, variable = name.split(":")
+            path = summary_path(out_dir, location, variable, grading.LOCATIONS[location]["label"], started)
+            if path.exists():
+                carried[name] = {"ok": True, "error": None, "carried": True,
+                                 "_summary": json.loads(path.read_text())}
+        pairs = [p for p in pairs if p not in done]
+        if not pairs:
+            print(f"{timing} Nothing new to grade: every pair's newest complete local day "
+                  "is already graded ok. No commit.")
+            return 0
+
     original_fetch, original_timeout = grading.fetch_json, grading.FETCH_TIMEOUT
     grading.fetch_json = resilient(original_fetch)
     grading.FETCH_TIMEOUT = REQUEST_TIMEOUT
     stats["retries"] = 0
-    started = datetime.now(timezone.utc)
     results: dict[str, dict] = {}
     stopped = False
     for name in pairs:
@@ -163,7 +243,7 @@ def main(argv=None) -> int:
             continue
         location, variable = name.split(":")
         try:
-            results[name] = run_pair(location, variable, out_dir)
+            results[name] = run_pair(location, variable, out_dir, started)
         except HTTPError as exc:
             results[name] = {"ok": False, "error": f"HTTP {exc.code}", "receipt": None}
             if exc.code in (403, 429):
@@ -176,13 +256,20 @@ def main(argv=None) -> int:
     with (out_dir / "runs.jsonl").open("a") as handle:
         handle.write(json.dumps({
             "start_utc": started.isoformat(), "finish_utc": finished.isoformat(),
-            "timeout_retries": stats["retries"],
-            "pairs": {n: {k: r[k] for k in ("ok", "error", "receipt")} for n, r in results.items()},
+            "timeout_retries": stats["retries"], "trigger": trigger, **slot,
+            "pairs": {n: {k: r.get(k) for k in ("ok", "error", "receipt", "end", "window")}
+                      for n, r in results.items()},
         }, sort_keys=True) + "\n")
-    write_latest(out_dir, results, finished.strftime("%Y-%m-%d %H:%M"))
+    order = [pair_name(l, v) for l in LOCATIONS for v in VARIABLES]
+    shown = {n: (results.get(n) or carried[n]) for n in order if n in results or n in carried}
+    write_latest(out_dir, shown, finished.strftime("%Y-%m-%d %H:%M"), timing)
     n_ok = sum(1 for r in results.values() if r["ok"])
     if args.subject_file:
-        args.subject_file.write_text(f"grade: {finished.date().isoformat()} ({n_ok} of {len(results)} ok)\n")
+        # The subject stays "grade: <UTC date> (N of M ok)": job-status row gh-weather-grade reads it.
+        body = [timing] + [f"{n}: {r['window'][0]} to {r['window'][1]}" if r.get("window")
+                           else f"{n}: {r['error']}" for n, r in results.items()]
+        args.subject_file.write_text(f"grade: {finished.date().isoformat()} ({n_ok} of {len(results)} ok)\n\n"
+                                     + "\n".join(body) + "\n")
     print(f"{n_ok} of {len(results)} pairs ok" + ("; stopped on 403/429" if stopped else ""))
     return 0 if n_ok == len(results) else 1
 
