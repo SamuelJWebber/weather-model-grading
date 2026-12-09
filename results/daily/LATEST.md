@@ -1,7 +1,7 @@
 # Latest daily grading run
 
-Started 2026-12-09 00:11 UTC (schedule), 10.8 h after its 13:23 UTC slot (late).
-Run finished 2026-12-09 00:30 UTC. Window: the last 7 days, scored on paired dates.
+Started 2026-12-09 04:10 UTC (schedule), 8.8 h after its 19:23 UTC slot (late).
+Run finished 2026-12-09 04:15 UTC. Window: the last 7 days, scored on paired dates.
 Source of actuals: Open-Meteo archive, a reanalysis; the newest days can be short-range forecast fill.
 Forecasts: Open-Meteo Previous Runs API. Data: Open-Meteo, CC BY 4.0.
 
@@ -47,7 +47,7 @@ Note: no snow in the window; the scores carry no information.
 
 ## Vail, CO (Epic): temperature_2m
 
-Actuals window: 2026-11-25 to 2026-12-07.
+Actuals window: 2026-11-25 to 2026-12-07. Graded by an earlier run; nothing newer was complete.
 
 | model | lead | n | MAE | persistence MAE |
 |---|---|---|---|---|
@@ -66,7 +66,7 @@ Actuals window: 2026-11-25 to 2026-12-07.
 
 ## Vail, CO (Epic): snowfall
 
-Actuals window: 2026-11-25 to 2026-12-07.
+Actuals window: 2026-11-25 to 2026-12-07. Graded by an earlier run; nothing newer was complete.
 
 | model | lead | n | MAE | persistence MAE |
 |---|---|---|---|---|
@@ -85,7 +85,7 @@ Actuals window: 2026-11-25 to 2026-12-07.
 
 ## Zermatt, CH: temperature_2m
 
-Actuals window: 2026-11-26 to 2026-12-08.
+Actuals window: 2026-11-26 to 2026-12-08. Graded by an earlier run; nothing newer was complete.
 
 | model | lead | n | MAE | persistence MAE |
 |---|---|---|---|---|
@@ -104,7 +104,7 @@ Actuals window: 2026-11-26 to 2026-12-08.
 
 ## Zermatt, CH: snowfall
 
-Actuals window: 2026-11-26 to 2026-12-08.
+Actuals window: 2026-11-26 to 2026-12-08. Graded by an earlier run; nothing newer was complete.
 
 | model | lead | n | MAE | persistence MAE |
 |---|---|---|---|---|
@@ -123,7 +123,7 @@ Actuals window: 2026-11-26 to 2026-12-08.
 
 ## Andermatt, CH: temperature_2m
 
-Actuals window: 2026-11-26 to 2026-12-08.
+Actuals window: 2026-11-26 to 2026-12-08. Graded by an earlier run; nothing newer was complete.
 
 | model | lead | n | MAE | persistence MAE |
 |---|---|---|---|---|
@@ -142,15 +142,45 @@ Actuals window: 2026-11-26 to 2026-12-08.
 
 ## Andermatt, CH: snowfall
 
-No result this run: TimeoutError: The read operation timed out
+Actuals window: 2026-11-26 to 2026-12-08.
+
+| model | lead | n | MAE | persistence MAE |
+|---|---|---|---|---|
+| ecmwf_ifs025 | 1 | 0 | - | - |
+| ecmwf_ifs025 | 3 | 0 | - | - |
+| ecmwf_ifs025 | 5 | 0 | - | - |
+| gfs_seamless | 1 | 7 | 0.0 | 0.0 |
+| gfs_seamless | 3 | 7 | 0.0 | 0.09 |
+| gfs_seamless | 5 | 7 | 0.12 | 0.09 |
+| icon_seamless | 1 | 7 | 0.0 | 0.0 |
+| icon_seamless | 3 | 7 | 0.0 | 0.09 |
+| icon_seamless | 5 | 7 | 0.0 | 0.09 |
+| ukmo_seamless | 1 | 7 | 0.0 | 0.0 |
+| ukmo_seamless | 3 | 7 | 0.02 | 0.09 |
+| ukmo_seamless | 5 | 7 | 0.0 | 0.09 |
 
 ## St. Anton am Arlberg, AT: temperature_2m
 
-No result this run: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>
+Actuals window: 2026-11-26 to 2026-12-08.
+
+| model | lead | n | MAE | persistence MAE |
+|---|---|---|---|---|
+| ecmwf_ifs025 | 1 | 7 | 0.886 | 1.9 |
+| ecmwf_ifs025 | 3 | 7 | 1.229 | 3.2 |
+| ecmwf_ifs025 | 5 | 7 | 3.614 | 6.171 |
+| gfs_seamless | 1 | 7 | 2.643 | 1.9 |
+| gfs_seamless | 3 | 7 | 3.314 | 3.2 |
+| gfs_seamless | 5 | 7 | 5.7 | 6.171 |
+| icon_seamless | 1 | 7 | 4.057 | 1.9 |
+| icon_seamless | 3 | 7 | 1.786 | 3.2 |
+| icon_seamless | 5 | 7 | 3.829 | 6.171 |
+| ukmo_seamless | 1 | 7 | 6.614 | 1.9 |
+| ukmo_seamless | 3 | 7 | 6.243 | 3.2 |
+| ukmo_seamless | 5 | 7 | 8.071 | 6.171 |
 
 ## St. Anton am Arlberg, AT: snowfall
 
-Actuals window: 2026-11-26 to 2026-12-08.
+Actuals window: 2026-11-26 to 2026-12-08. Graded by an earlier run; nothing newer was complete.
 
 | model | lead | n | MAE | persistence MAE |
 |---|---|---|---|---|
