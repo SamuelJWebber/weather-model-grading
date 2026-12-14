@@ -1,7 +1,7 @@
 # Latest daily grading run
 
-Started 2026-12-13 08:00 UTC (schedule), 12.6 h after its 19:23 UTC slot (late).
-Run finished 2026-12-13 08:04 UTC. Window: the last 7 days, scored on paired dates.
+Started 2026-12-14 04:28 UTC (schedule), 15.1 h after its 13:23 UTC slot (late).
+Run finished 2026-12-14 04:42 UTC. Window: the last 7 days, scored on paired dates.
 Source of actuals: Open-Meteo archive, a reanalysis; the newest days can be short-range forecast fill.
 Forecasts: Open-Meteo Previous Runs API. Data: Open-Meteo, CC BY 4.0.
 
@@ -47,7 +47,7 @@ Note: no snow in the window; the scores carry no information.
 
 ## Vail, CO (Epic): temperature_2m
 
-Actuals window: 2026-11-30 to 2026-12-12.
+Actuals window: 2026-11-30 to 2026-12-12. Graded by an earlier run; nothing newer was complete.
 
 | model | lead | n | MAE | persistence MAE |
 |---|---|---|---|---|
@@ -66,7 +66,7 @@ Actuals window: 2026-11-30 to 2026-12-12.
 
 ## Vail, CO (Epic): snowfall
 
-Actuals window: 2026-11-30 to 2026-12-12.
+Actuals window: 2026-11-30 to 2026-12-12. Graded by an earlier run; nothing newer was complete.
 
 | model | lead | n | MAE | persistence MAE |
 |---|---|---|---|---|
@@ -85,64 +85,64 @@ Actuals window: 2026-11-30 to 2026-12-12.
 
 ## Zermatt, CH: temperature_2m
 
-Actuals window: 2026-11-30 to 2026-12-12. Graded by an earlier run; nothing newer was complete.
+Actuals window: 2026-12-01 to 2026-12-13.
 
 | model | lead | n | MAE | persistence MAE |
 |---|---|---|---|---|
-| ecmwf_ifs025 | 1 | 7 | 2.986 | 5.571 |
-| ecmwf_ifs025 | 3 | 7 | 2.771 | 4.071 |
-| ecmwf_ifs025 | 5 | 7 | 2.786 | 5.143 |
-| gfs_seamless | 1 | 7 | 4.7 | 5.571 |
-| gfs_seamless | 3 | 7 | 4.729 | 4.071 |
-| gfs_seamless | 5 | 7 | 4.043 | 5.143 |
-| icon_seamless | 1 | 7 | 2.986 | 5.571 |
-| icon_seamless | 3 | 7 | 2.229 | 4.071 |
-| icon_seamless | 5 | 7 | 3.557 | 5.143 |
-| ukmo_seamless | 1 | 7 | 5.586 | 5.571 |
-| ukmo_seamless | 3 | 7 | 3.514 | 4.071 |
-| ukmo_seamless | 5 | 7 | 4.071 | 5.143 |
+| ecmwf_ifs025 | 1 | 7 | 3.014 | 5.857 |
+| ecmwf_ifs025 | 3 | 7 | 2.886 | 4.657 |
+| ecmwf_ifs025 | 5 | 7 | 3.186 | 4.629 |
+| gfs_seamless | 1 | 7 | 4.214 | 5.857 |
+| gfs_seamless | 3 | 7 | 3.943 | 4.657 |
+| gfs_seamless | 5 | 7 | 3.657 | 4.629 |
+| icon_seamless | 1 | 7 | 3.3 | 5.857 |
+| icon_seamless | 3 | 7 | 2.614 | 4.657 |
+| icon_seamless | 5 | 7 | 3.586 | 4.629 |
+| ukmo_seamless | 1 | 7 | 5.557 | 5.857 |
+| ukmo_seamless | 3 | 7 | 3.814 | 4.657 |
+| ukmo_seamless | 5 | 7 | 4.314 | 4.629 |
 
 ## Zermatt, CH: snowfall
 
-Actuals window: 2026-11-30 to 2026-12-12. Graded by an earlier run; nothing newer was complete.
+Actuals window: 2026-12-01 to 2026-12-13.
 
 | model | lead | n | MAE | persistence MAE |
 |---|---|---|---|---|
 | ecmwf_ifs025 | 1 | 0 | - | - |
 | ecmwf_ifs025 | 3 | 0 | - | - |
 | ecmwf_ifs025 | 5 | 0 | - | - |
-| gfs_seamless | 1 | 7 | 0.37 | 0.58 |
-| gfs_seamless | 3 | 7 | 0.34 | 0.64 |
-| gfs_seamless | 5 | 7 | 0.37 | 0.43 |
-| icon_seamless | 1 | 7 | 0.44 | 0.58 |
-| icon_seamless | 3 | 7 | 0.4 | 0.64 |
-| icon_seamless | 5 | 7 | 0.8 | 0.43 |
-| ukmo_seamless | 1 | 7 | 0.28 | 0.58 |
-| ukmo_seamless | 3 | 7 | 0.29 | 0.64 |
-| ukmo_seamless | 5 | 7 | 0.25 | 0.43 |
+| gfs_seamless | 1 | 7 | 0.54 | 0.76 |
+| gfs_seamless | 3 | 7 | 0.51 | 0.75 |
+| gfs_seamless | 5 | 7 | 0.43 | 0.61 |
+| icon_seamless | 1 | 7 | 0.62 | 0.76 |
+| icon_seamless | 3 | 7 | 0.52 | 0.75 |
+| icon_seamless | 5 | 7 | 0.98 | 0.61 |
+| ukmo_seamless | 1 | 7 | 0.46 | 0.76 |
+| ukmo_seamless | 3 | 7 | 0.46 | 0.75 |
+| ukmo_seamless | 5 | 7 | 0.38 | 0.61 |
 
 ## Andermatt, CH: temperature_2m
 
-Actuals window: 2026-11-30 to 2026-12-12. Graded by an earlier run; nothing newer was complete.
+Actuals window: 2026-12-01 to 2026-12-13.
 
 | model | lead | n | MAE | persistence MAE |
 |---|---|---|---|---|
-| ecmwf_ifs025 | 1 | 7 | 1.5 | 4.057 |
-| ecmwf_ifs025 | 3 | 7 | 1.914 | 4.071 |
-| ecmwf_ifs025 | 5 | 7 | 1.971 | 6.529 |
-| gfs_seamless | 1 | 7 | 1.186 | 4.057 |
-| gfs_seamless | 3 | 7 | 1.614 | 4.071 |
-| gfs_seamless | 5 | 7 | 2.729 | 6.529 |
-| icon_seamless | 1 | 7 | 2.3 | 4.057 |
-| icon_seamless | 3 | 7 | 2.014 | 4.071 |
-| icon_seamless | 5 | 7 | 2.329 | 6.529 |
-| ukmo_seamless | 1 | 7 | 1.514 | 4.057 |
-| ukmo_seamless | 3 | 7 | 2.714 | 4.071 |
-| ukmo_seamless | 5 | 7 | 4.314 | 6.529 |
+| ecmwf_ifs025 | 1 | 7 | 1.729 | 5.614 |
+| ecmwf_ifs025 | 3 | 7 | 2.3 | 4.271 |
+| ecmwf_ifs025 | 5 | 7 | 2.414 | 6.086 |
+| gfs_seamless | 1 | 7 | 1.171 | 5.614 |
+| gfs_seamless | 3 | 7 | 1.529 | 4.271 |
+| gfs_seamless | 5 | 7 | 2.629 | 6.086 |
+| icon_seamless | 1 | 7 | 2.371 | 5.614 |
+| icon_seamless | 3 | 7 | 1.914 | 4.271 |
+| icon_seamless | 5 | 7 | 2.029 | 6.086 |
+| ukmo_seamless | 1 | 7 | 1.786 | 5.614 |
+| ukmo_seamless | 3 | 7 | 2.214 | 4.271 |
+| ukmo_seamless | 5 | 7 | 3.571 | 6.086 |
 
 ## Andermatt, CH: snowfall
 
-Actuals window: 2026-11-30 to 2026-12-12. Graded by an earlier run; nothing newer was complete.
+Actuals window: 2026-12-01 to 2026-12-13.
 
 | model | lead | n | MAE | persistence MAE |
 |---|---|---|---|---|
@@ -150,49 +150,49 @@ Actuals window: 2026-11-30 to 2026-12-12. Graded by an earlier run; nothing newe
 | ecmwf_ifs025 | 3 | 0 | - | - |
 | ecmwf_ifs025 | 5 | 0 | - | - |
 | gfs_seamless | 1 | 7 | 0.62 | 1.38 |
-| gfs_seamless | 3 | 7 | 0.78 | 1.27 |
-| gfs_seamless | 5 | 7 | 0.75 | 1.01 |
-| icon_seamless | 1 | 7 | 3.02 | 1.38 |
-| icon_seamless | 3 | 7 | 0.92 | 1.27 |
-| icon_seamless | 5 | 7 | 1.28 | 1.01 |
+| gfs_seamless | 3 | 7 | 0.79 | 1.43 |
+| gfs_seamless | 5 | 7 | 0.87 | 1.01 |
+| icon_seamless | 1 | 7 | 3.33 | 1.38 |
+| icon_seamless | 3 | 7 | 1.38 | 1.43 |
+| icon_seamless | 5 | 7 | 1.35 | 1.01 |
 | ukmo_seamless | 1 | 7 | 1.06 | 1.38 |
-| ukmo_seamless | 3 | 7 | 0.88 | 1.27 |
-| ukmo_seamless | 5 | 7 | 1.39 | 1.01 |
+| ukmo_seamless | 3 | 7 | 0.88 | 1.43 |
+| ukmo_seamless | 5 | 7 | 1.94 | 1.01 |
 
 ## St. Anton am Arlberg, AT: temperature_2m
 
-Actuals window: 2026-11-30 to 2026-12-12. Graded by an earlier run; nothing newer was complete.
+Actuals window: 2026-12-01 to 2026-12-13.
 
 | model | lead | n | MAE | persistence MAE |
 |---|---|---|---|---|
-| ecmwf_ifs025 | 1 | 7 | 0.714 | 3.4 |
-| ecmwf_ifs025 | 3 | 7 | 1.257 | 5.057 |
-| ecmwf_ifs025 | 5 | 7 | 2.471 | 7.5 |
-| gfs_seamless | 1 | 7 | 1.329 | 3.4 |
-| gfs_seamless | 3 | 7 | 1.429 | 5.057 |
-| gfs_seamless | 5 | 7 | 2.586 | 7.5 |
-| icon_seamless | 1 | 7 | 1.614 | 3.4 |
-| icon_seamless | 3 | 7 | 0.714 | 5.057 |
-| icon_seamless | 5 | 7 | 2.7 | 7.5 |
-| ukmo_seamless | 1 | 7 | 2.343 | 3.4 |
-| ukmo_seamless | 3 | 7 | 3.029 | 5.057 |
-| ukmo_seamless | 5 | 7 | 5.129 | 7.5 |
+| ecmwf_ifs025 | 1 | 7 | 1.114 | 5.014 |
+| ecmwf_ifs025 | 3 | 7 | 1.671 | 5.114 |
+| ecmwf_ifs025 | 5 | 7 | 2.514 | 7.414 |
+| gfs_seamless | 1 | 7 | 1.1 | 5.014 |
+| gfs_seamless | 3 | 7 | 1.1 | 5.114 |
+| gfs_seamless | 5 | 7 | 2.2 | 7.414 |
+| icon_seamless | 1 | 7 | 1.414 | 5.014 |
+| icon_seamless | 3 | 7 | 0.7 | 5.114 |
+| icon_seamless | 5 | 7 | 2.157 | 7.414 |
+| ukmo_seamless | 1 | 7 | 1.7 | 5.014 |
+| ukmo_seamless | 3 | 7 | 2.3 | 5.114 |
+| ukmo_seamless | 5 | 7 | 3.371 | 7.414 |
 
 ## St. Anton am Arlberg, AT: snowfall
 
-Actuals window: 2026-11-30 to 2026-12-12. Graded by an earlier run; nothing newer was complete.
+Actuals window: 2026-12-01 to 2026-12-13.
 
 | model | lead | n | MAE | persistence MAE |
 |---|---|---|---|---|
 | ecmwf_ifs025 | 1 | 0 | - | - |
 | ecmwf_ifs025 | 3 | 0 | - | - |
 | ecmwf_ifs025 | 5 | 0 | - | - |
-| gfs_seamless | 1 | 7 | 0.85 | 2.57 |
-| gfs_seamless | 3 | 7 | 1.12 | 1.53 |
-| gfs_seamless | 5 | 7 | 1.46 | 1.57 |
-| icon_seamless | 1 | 7 | 5.72 | 2.57 |
-| icon_seamless | 3 | 7 | 1.16 | 1.53 |
-| icon_seamless | 5 | 7 | 1.02 | 1.57 |
-| ukmo_seamless | 1 | 7 | 0.75 | 2.57 |
-| ukmo_seamless | 3 | 7 | 1.76 | 1.53 |
-| ukmo_seamless | 5 | 7 | 4.0 | 1.57 |
+| gfs_seamless | 1 | 7 | 0.89 | 2.72 |
+| gfs_seamless | 3 | 7 | 1.15 | 1.57 |
+| gfs_seamless | 5 | 7 | 1.5 | 1.57 |
+| icon_seamless | 1 | 7 | 7.02 | 2.72 |
+| icon_seamless | 3 | 7 | 1.17 | 1.57 |
+| icon_seamless | 5 | 7 | 1.08 | 1.57 |
+| ukmo_seamless | 1 | 7 | 0.77 | 2.72 |
+| ukmo_seamless | 3 | 7 | 1.8 | 1.57 |
+| ukmo_seamless | 5 | 7 | 4.21 | 1.57 |
