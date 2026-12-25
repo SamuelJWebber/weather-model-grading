@@ -1,32 +1,32 @@
 # Latest daily grading run
 
-Started 2026-12-24 23:37 UTC (schedule), 4.2 h after its 19:23 UTC slot (late).
-Run finished 2026-12-24 23:54 UTC. Window: the last 7 days, scored on paired dates.
+Started 2026-12-25 19:22 UTC (schedule), 6.0 h after its 13:23 UTC slot (late).
+Run finished 2026-12-25 19:31 UTC. Window: the last 7 days, scored on paired dates.
 Source of actuals: Open-Meteo archive, a reanalysis; the newest days can be short-range forecast fill.
 Forecasts: Open-Meteo Previous Runs API. Data: Open-Meteo, CC BY 4.0.
 
 ## New York City: temperature_2m
 
-Actuals window: 2026-12-11 to 2026-12-23. Graded by an earlier run; nothing newer was complete.
+Actuals window: 2026-12-12 to 2026-12-24.
 
 | model | lead | n | MAE | persistence MAE |
 |---|---|---|---|---|
-| ecmwf_ifs025 | 1 | 7 | 1.586 | 7.114 |
-| ecmwf_ifs025 | 3 | 7 | 2.843 | 11.771 |
-| ecmwf_ifs025 | 5 | 7 | 4.0 | 10.971 |
-| gfs_seamless | 1 | 7 | 1.271 | 7.114 |
-| gfs_seamless | 3 | 7 | 2.529 | 11.771 |
-| gfs_seamless | 5 | 7 | 2.771 | 10.971 |
-| icon_seamless | 1 | 7 | 0.671 | 7.114 |
-| icon_seamless | 3 | 7 | 1.4 | 11.771 |
-| icon_seamless | 5 | 7 | 1.986 | 10.971 |
-| ukmo_seamless | 1 | 7 | 1.3 | 7.114 |
-| ukmo_seamless | 3 | 7 | 2.186 | 11.771 |
-| ukmo_seamless | 5 | 7 | 2.243 | 10.971 |
+| ecmwf_ifs025 | 1 | 7 | 1.414 | 6.129 |
+| ecmwf_ifs025 | 3 | 7 | 2.757 | 10.729 |
+| ecmwf_ifs025 | 5 | 7 | 3.743 | 13.643 |
+| gfs_seamless | 1 | 7 | 1.229 | 6.129 |
+| gfs_seamless | 3 | 7 | 3.243 | 10.729 |
+| gfs_seamless | 5 | 7 | 3.043 | 13.643 |
+| icon_seamless | 1 | 7 | 0.814 | 6.129 |
+| icon_seamless | 3 | 7 | 1.514 | 10.729 |
+| icon_seamless | 5 | 7 | 2.029 | 13.643 |
+| ukmo_seamless | 1 | 7 | 1.514 | 6.129 |
+| ukmo_seamless | 3 | 7 | 2.4 | 10.729 |
+| ukmo_seamless | 5 | 7 | 2.343 | 13.643 |
 
 ## New York City: snowfall
 
-Actuals window: 2026-12-11 to 2026-12-23. Graded by an earlier run; nothing newer was complete.
+Actuals window: 2026-12-12 to 2026-12-24.
 
 Note: no snow in the window; the scores carry no information.
 
@@ -47,45 +47,45 @@ Note: no snow in the window; the scores carry no information.
 
 ## Vail, CO (Epic): temperature_2m
 
-Actuals window: 2026-12-11 to 2026-12-23. Graded by an earlier run; nothing newer was complete.
+Actuals window: 2026-12-12 to 2026-12-24.
 
 | model | lead | n | MAE | persistence MAE |
 |---|---|---|---|---|
-| ecmwf_ifs025 | 1 | 7 | 1.514 | 9.357 |
-| ecmwf_ifs025 | 3 | 7 | 2.043 | 16.929 |
-| ecmwf_ifs025 | 5 | 7 | 3.643 | 19.571 |
-| gfs_seamless | 1 | 7 | 3.2 | 9.357 |
-| gfs_seamless | 3 | 7 | 2.786 | 16.929 |
-| gfs_seamless | 5 | 7 | 4.986 | 19.571 |
-| icon_seamless | 1 | 7 | 2.714 | 9.357 |
-| icon_seamless | 3 | 7 | 2.286 | 16.929 |
-| icon_seamless | 5 | 7 | 3.157 | 19.571 |
-| ukmo_seamless | 1 | 7 | 2.514 | 9.357 |
-| ukmo_seamless | 3 | 7 | 3.543 | 16.929 |
-| ukmo_seamless | 5 | 7 | 4.871 | 19.571 |
+| ecmwf_ifs025 | 1 | 7 | 1.329 | 9.957 |
+| ecmwf_ifs025 | 3 | 7 | 1.9 | 17.357 |
+| ecmwf_ifs025 | 5 | 7 | 3.343 | 19.357 |
+| gfs_seamless | 1 | 7 | 2.8 | 9.957 |
+| gfs_seamless | 3 | 7 | 2.829 | 17.357 |
+| gfs_seamless | 5 | 7 | 4.4 | 19.357 |
+| icon_seamless | 1 | 7 | 2.457 | 9.957 |
+| icon_seamless | 3 | 7 | 2.314 | 17.357 |
+| icon_seamless | 5 | 7 | 3.614 | 19.357 |
+| ukmo_seamless | 1 | 7 | 2.314 | 9.957 |
+| ukmo_seamless | 3 | 7 | 3.286 | 17.357 |
+| ukmo_seamless | 5 | 7 | 5.029 | 19.357 |
 
 ## Vail, CO (Epic): snowfall
 
-Actuals window: 2026-12-11 to 2026-12-23. Graded by an earlier run; nothing newer was complete.
+Actuals window: 2026-12-12 to 2026-12-24.
 
 | model | lead | n | MAE | persistence MAE |
 |---|---|---|---|---|
 | ecmwf_ifs025 | 1 | 0 | - | - |
 | ecmwf_ifs025 | 3 | 0 | - | - |
 | ecmwf_ifs025 | 5 | 0 | - | - |
-| gfs_seamless | 1 | 7 | 1.87 | 1.37 |
-| gfs_seamless | 3 | 7 | 0.78 | 1.69 |
-| gfs_seamless | 5 | 7 | 0.79 | 1.64 |
-| icon_seamless | 1 | 7 | 0.24 | 1.37 |
-| icon_seamless | 3 | 7 | 0.89 | 1.69 |
-| icon_seamless | 5 | 7 | 0.83 | 1.64 |
-| ukmo_seamless | 1 | 7 | 1.01 | 1.37 |
-| ukmo_seamless | 3 | 7 | 0.16 | 1.69 |
-| ukmo_seamless | 5 | 7 | 0.65 | 1.64 |
+| gfs_seamless | 1 | 7 | 1.9 | 1.25 |
+| gfs_seamless | 3 | 7 | 0.84 | 1.59 |
+| gfs_seamless | 5 | 7 | 0.8 | 1.41 |
+| icon_seamless | 1 | 7 | 0.27 | 1.25 |
+| icon_seamless | 3 | 7 | 0.9 | 1.59 |
+| icon_seamless | 5 | 7 | 0.77 | 1.41 |
+| ukmo_seamless | 1 | 7 | 1.04 | 1.25 |
+| ukmo_seamless | 3 | 7 | 0.19 | 1.59 |
+| ukmo_seamless | 5 | 7 | 0.68 | 1.41 |
 
 ## Zermatt, CH: temperature_2m
 
-Actuals window: 2026-12-12 to 2026-12-24.
+Actuals window: 2026-12-12 to 2026-12-24. Graded by an earlier run; nothing newer was complete.
 
 | model | lead | n | MAE | persistence MAE |
 |---|---|---|---|---|
@@ -104,7 +104,7 @@ Actuals window: 2026-12-12 to 2026-12-24.
 
 ## Zermatt, CH: snowfall
 
-Actuals window: 2026-12-12 to 2026-12-24.
+Actuals window: 2026-12-12 to 2026-12-24. Graded by an earlier run; nothing newer was complete.
 
 | model | lead | n | MAE | persistence MAE |
 |---|---|---|---|---|
@@ -123,7 +123,7 @@ Actuals window: 2026-12-12 to 2026-12-24.
 
 ## Andermatt, CH: temperature_2m
 
-Actuals window: 2026-12-12 to 2026-12-24.
+Actuals window: 2026-12-12 to 2026-12-24. Graded by an earlier run; nothing newer was complete.
 
 | model | lead | n | MAE | persistence MAE |
 |---|---|---|---|---|
@@ -142,7 +142,7 @@ Actuals window: 2026-12-12 to 2026-12-24.
 
 ## Andermatt, CH: snowfall
 
-Actuals window: 2026-12-12 to 2026-12-24.
+Actuals window: 2026-12-12 to 2026-12-24. Graded by an earlier run; nothing newer was complete.
 
 | model | lead | n | MAE | persistence MAE |
 |---|---|---|---|---|
@@ -161,7 +161,7 @@ Actuals window: 2026-12-12 to 2026-12-24.
 
 ## St. Anton am Arlberg, AT: temperature_2m
 
-Actuals window: 2026-12-12 to 2026-12-24.
+Actuals window: 2026-12-12 to 2026-12-24. Graded by an earlier run; nothing newer was complete.
 
 | model | lead | n | MAE | persistence MAE |
 |---|---|---|---|---|
@@ -180,7 +180,7 @@ Actuals window: 2026-12-12 to 2026-12-24.
 
 ## St. Anton am Arlberg, AT: snowfall
 
-Actuals window: 2026-12-12 to 2026-12-24.
+Actuals window: 2026-12-12 to 2026-12-24. Graded by an earlier run; nothing newer was complete.
 
 | model | lead | n | MAE | persistence MAE |
 |---|---|---|---|---|
