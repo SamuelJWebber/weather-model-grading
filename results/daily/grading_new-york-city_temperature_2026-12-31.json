@@ -1,0 +1,252 @@
+{
+  "actual_source": "open-meteo archive (ERA5/best_match analysis)",
+  "actual_window": [
+    "2026-12-19",
+    "2026-12-31"
+  ],
+  "daily_variable": "temperature_2m_max",
+  "forecast_source": "open-meteo previous-runs API (archived model runs)",
+  "input_receipt": {
+    "path": "raw/daily-inputs/a9e01abbac5cb75c129abc0a8f9cf87f206cf28a74373c51024cb6ae86f4ff85.json.gz",
+    "sha256": "a9e01abbac5cb75c129abc0a8f9cf87f206cf28a74373c51024cb6ae86f4ff85"
+  },
+  "location": {
+    "label": "New York City",
+    "lat": 40.71,
+    "lon": -74.01,
+    "timezone": "America/New_York"
+  },
+  "past_days": 7,
+  "reduce": "max",
+  "rows": [
+    {
+      "bias": -2.214,
+      "forecast_n": 7,
+      "lead_days": 1,
+      "mae": 2.386,
+      "model": "ecmwf_ifs025",
+      "n": 7,
+      "paired_dates": [
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "persistence_mae": 3.643,
+      "rmse": 3.075
+    },
+    {
+      "bias": -2.557,
+      "forecast_n": 7,
+      "lead_days": 3,
+      "mae": 3.071,
+      "model": "ecmwf_ifs025",
+      "n": 7,
+      "paired_dates": [
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "persistence_mae": 8.329,
+      "rmse": 3.636
+    },
+    {
+      "bias": -3.0,
+      "forecast_n": 7,
+      "lead_days": 5,
+      "mae": 4.029,
+      "model": "ecmwf_ifs025",
+      "n": 7,
+      "paired_dates": [
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "persistence_mae": 9.971,
+      "rmse": 4.819
+    },
+    {
+      "bias": -0.614,
+      "forecast_n": 7,
+      "lead_days": 1,
+      "mae": 3.329,
+      "model": "gfs_seamless",
+      "n": 7,
+      "paired_dates": [
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "persistence_mae": 3.643,
+      "rmse": 3.938
+    },
+    {
+      "bias": 0.357,
+      "forecast_n": 7,
+      "lead_days": 3,
+      "mae": 3.357,
+      "model": "gfs_seamless",
+      "n": 7,
+      "paired_dates": [
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "persistence_mae": 8.329,
+      "rmse": 4.497
+    },
+    {
+      "bias": -0.314,
+      "forecast_n": 7,
+      "lead_days": 5,
+      "mae": 2.371,
+      "model": "gfs_seamless",
+      "n": 7,
+      "paired_dates": [
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "persistence_mae": 9.971,
+      "rmse": 2.898
+    },
+    {
+      "bias": 0.329,
+      "forecast_n": 7,
+      "lead_days": 1,
+      "mae": 1.643,
+      "model": "icon_seamless",
+      "n": 7,
+      "paired_dates": [
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "persistence_mae": 3.643,
+      "rmse": 1.915
+    },
+    {
+      "bias": 0.3,
+      "forecast_n": 7,
+      "lead_days": 3,
+      "mae": 2.614,
+      "model": "icon_seamless",
+      "n": 7,
+      "paired_dates": [
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "persistence_mae": 8.329,
+      "rmse": 3.172
+    },
+    {
+      "bias": 1.086,
+      "forecast_n": 7,
+      "lead_days": 5,
+      "mae": 4.057,
+      "model": "icon_seamless",
+      "n": 7,
+      "paired_dates": [
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "persistence_mae": 9.971,
+      "rmse": 4.544
+    },
+    {
+      "bias": 0.457,
+      "forecast_n": 7,
+      "lead_days": 1,
+      "mae": 1.086,
+      "model": "ukmo_seamless",
+      "n": 7,
+      "paired_dates": [
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "persistence_mae": 3.643,
+      "rmse": 1.364
+    },
+    {
+      "bias": 0.486,
+      "forecast_n": 7,
+      "lead_days": 3,
+      "mae": 2.771,
+      "model": "ukmo_seamless",
+      "n": 7,
+      "paired_dates": [
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "persistence_mae": 8.329,
+      "rmse": 3.261
+    },
+    {
+      "bias": -1.614,
+      "forecast_n": 7,
+      "lead_days": 5,
+      "mae": 3.671,
+      "model": "ukmo_seamless",
+      "n": 7,
+      "paired_dates": [
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "persistence_mae": 9.971,
+      "rmse": 4.072
+    }
+  ],
+  "variable": "temperature_2m"
+}
